@@ -3,43 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ToolkitBIM Quantifier | Professional Revit Plugin for Quantity Takeoff</title>
-    <meta name="description" content="Professional BIM Quantity Takeoff & Cost Estimation Plugin for Autodesk Revit. Generate PDF and Excel reports in under 1 minute.">
-    <meta name="keywords" content="Revit plugin, BIM, quantity takeoff, cost estimation, متره برآورد, رویت">
+    <title>ToolkitBIM Quantifier | Professional Revit Plugin</title>
+    <meta name="description" content="Automate BIM quantity takeoff and cost estimation in Revit. Generate professional PDF/Excel reports in under 60 seconds.">
+    <meta name="keywords" content="Revit plugin, BIM, quantity takeoff, cost estimation, متره برآورد, رویت, ToolKitBIM">
     <meta name="author" content="Mohamad Javad Ghahremani">
     
-    <!-- Open Graph -->
-    <meta property="og:title" content="ToolkitBIM Quantifier - Professional Revit Plugin">
-    <meta property="og:description" content="Complete quantity takeoff in under 1 minute with 100% accuracy.">
+    <!-- Open Graph for Beautiful Social Sharing -->
+    <meta property="og:title" content="ToolkitBIM Quantifier - Automate Revit Takeoffs">
+    <meta property="og:description" content="Professional BIM Quantity Takeoff & Cost Estimation Plugin for Autodesk Revit.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="Screenshots/main-window-EN.png">
+    <meta property="og:image" content="https://raw.githubusercontent.com/dotnetbim/toolkitbim-quantifier/main/Screenshots/main-window-EN.png">
+    <meta property="og:url" content="https://dotnetbim.github.io/toolkitbim-quantifier/">
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
     
-    <!-- Fonts -->
+    <!-- Premium Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1e40af;
-            --secondary: #10b981;
-            --dark: #0f172a;
-            --light: #f8fafc;
-            --gray: #64748b;
-            --border: #e2e8f0;
+            --bg-primary: #0B0F19;
+            --bg-secondary: #111827;
+            --bg-card: rgba(30, 41, 59, 0.6);
+            --accent-primary: #3B82F6;
+            --accent-glow: rgba(59, 130, 246, 0.4);
+            --accent-success: #10B981;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border-color: rgba(148, 163, 184, 0.1);
         }
         
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
+        html { scroll-behavior: smooth; }
+        
         body {
             font-family: 'Inter', 'Vazirmatn', sans-serif;
             line-height: 1.6;
-            color: var(--dark);
-            background: var(--light);
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
             overflow-x: hidden;
         }
         
@@ -48,16 +56,23 @@
             direction: rtl;
         }
         
+        /* Utility: Glassmorphism */
+        .glass {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+        }
+
         /* Header */
         header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
-            padding: 1rem 0;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            transition: all 0.3s;
         }
+        header.scrolled { background: rgba(11, 15, 25, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); }
         
         .nav-container {
             max-width: 1200px;
@@ -73,59 +88,67 @@
             font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, #fff 0%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         
         .lang-switch {
-            background: rgba(255,255,255,0.2);
-            border: 1px solid rgba(255,255,255,0.3);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
             cursor: pointer;
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 0.9rem;
             transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
-        
-        .lang-switch:hover { background: rgba(255,255,255,0.3); }
+        .lang-switch:hover { background: var(--accent-primary); border-color: var(--accent-primary); }
         
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
-            padding: 5rem 2rem 4rem;
+            padding: 6rem 2rem 4rem;
             text-align: center;
+            position: relative;
         }
         
-        .hero-content { max-width: 900px; margin: 0 auto; }
+        .hero-content { max-width: 900px; margin: 0 auto; position: relative; z-index: 2; }
+        
+        .version-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
         
         .hero h1 {
-            font-size: 3rem;
+            font-size: 3.5rem;
             font-weight: 800;
-            margin-bottom: 1rem;
-            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #FFFFFF 0%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         
         .hero .subtitle {
-            font-size: 1.3rem;
-            opacity: 0.95;
-            margin-bottom: 2rem;
-        }
-        
-        .badges {
-            display: flex;
-            gap: 0.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-        }
-        
-        .badge {
-            background: rgba(255,255,255,0.15);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            backdrop-filter: blur(10px);
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
         }
         
         .cta-buttons {
@@ -133,162 +156,213 @@
             gap: 1rem;
             justify-content: center;
             flex-wrap: wrap;
-            margin-top: 2rem;
         }
         
         .btn {
             padding: 1rem 2rem;
-            border-radius: 10px;
+            border-radius: 12px;
             font-weight: 600;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s;
+            gap: 0.75rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             font-size: 1rem;
             border: none;
             cursor: pointer;
         }
         
-        .btn-primary { background: white; color: var(--primary); }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .btn-primary { 
+            background: var(--accent-primary); 
+            color: white; 
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px var(--accent-glow); }
         
-        .btn-secondary { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
-        .btn-secondary:hover { background: rgba(255,255,255,0.25); }
+        .btn-secondary { 
+            background: rgba(255,255,255,0.05); 
+            color: var(--text-primary); 
+            border: 1px solid var(--border-color); 
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: var(--text-secondary); }
         
-        /* Sections */
+        /* Sections General */
         section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
         
-        .section-title { text-align: center; font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem; color: var(--dark); }
-        .section-subtitle { text-align: center; color: var(--gray); margin-bottom: 3rem; font-size: 1.1rem; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-primary); }
+        .section-subtitle { color: var(--text-secondary); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
         
-        /* Features */
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        /* Features Grid */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
         
         .feature-card {
-            background: white;
             padding: 2rem;
             border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
             transition: all 0.3s;
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-color);
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.4) 0%, rgba(30, 41, 59, 0.1) 100%);
         }
-        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
-        .feature-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--dark); }
-        .feature-card p { color: var(--gray); }
-        
-        /* Screenshots */
-        .screenshots { background: white; }
-        .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
-        .screenshot-item { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); transition: transform 0.3s; }
-        .screenshot-item:hover { transform: scale(1.02); }
-        .screenshot-item img { width: 100%; height: auto; display: block; }
-        .screenshot-caption { background: var(--dark); color: white; padding: 1rem; text-align: center; font-size: 0.95rem; }
+        .feature-card:hover { transform: translateY(-5px); border-color: var(--accent-primary); box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5); }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 1.25rem; display: inline-block; }
+        .feature-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--text-primary); font-weight: 700; }
+        .feature-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
         
         /* Stats */
-        .stats {
-            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
-            color: white;
-            border-radius: 20px;
-            padding: 3rem 2rem;
-            margin: 3rem auto;
-            max-width: 1200px;
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+            padding: 3rem;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            background: rgba(16, 185, 129, 0.05);
         }
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
-        .stat-number { font-size: 3rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.5rem; }
-        .stat-label { font-size: 1rem; opacity: 0.9; }
+        .stat-number { font-size: 3rem; font-weight: 800; color: var(--accent-success); margin-bottom: 0.5rem; line-height: 1; }
+        .stat-label { font-size: 1rem; color: var(--text-secondary); font-weight: 500; }
+        
+        /* Screenshots / Demo */
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px -20px rgba(0,0,0,0.8);
+            background: #000;
+            position: relative;
+        }
+        .demo-container video { width: 100%; display: block; }
+        
+        .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+        .screenshot-item { 
+            border-radius: 16px; 
+            overflow: hidden; 
+            border: 1px solid var(--border-color); 
+            transition: all 0.4s; 
+            background: var(--bg-secondary);
+        }
+        .screenshot-item:hover { transform: scale(1.03); border-color: var(--accent-primary); }
+        .screenshot-item img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .screenshot-caption { padding: 1rem; text-align: center; font-size: 0.9rem; color: var(--text-secondary); font-weight: 500; }
+        
+        /* Licensing Section */
+        .licensing-section {
+            margin-top: 4rem;
+            padding: 3rem;
+            border-radius: 24px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(11, 15, 25, 0.8) 100%);
+            text-align: center;
+        }
+        .licensing-section h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--text-primary); }
+        .licensing-section > p { color: var(--text-secondary); max-width: 700px; margin: 0 auto 2.5rem; }
+        
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; text-align: left; }
+        body.rtl .steps-grid { text-align: right; }
+        
+        .step-card {
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--accent-primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        body.rtl .step-number { left: auto; right: 20px; }
+        
+        .step-card h4 { margin-bottom: 0.5rem; color: var(--text-primary); font-size: 1.1rem; }
+        .step-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
         
         /* Contact */
-        .contact { background: white; }
-        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
         .contact-card {
-            background: var(--light);
             padding: 1.5rem;
-            border-radius: 12px;
+            border-radius: 16px;
             text-align: center;
             text-decoration: none;
-            color: var(--dark);
+            color: var(--text-primary);
             transition: all 0.3s;
-            border: 2px solid transparent;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
         }
-        .contact-card:hover { border-color: var(--primary); transform: translateY(-3px); }
-        .contact-icon { font-size: 2rem; margin-bottom: 0.5rem; }
-        .contact-card h4 { margin-bottom: 0.3rem; }
-        .contact-card p { color: var(--gray); font-size: 0.9rem; }
+        .contact-card:hover { border-color: var(--accent-primary); transform: translateY(-5px); }
+        .contact-icon { font-size: 2rem; margin-bottom: 1rem; }
+        .contact-card h4 { margin-bottom: 0.25rem; font-size: 1.1rem; }
+        .contact-card p { color: var(--text-secondary); font-size: 0.9rem; }
 
-        /* International Licensing Box */
-        .intl-licensing {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            border: 2px solid var(--primary);
-            border-radius: 16px;
-            padding: 2rem;
-            margin-top: 3rem;
-            text-align: center;
-        }
-        .intl-licensing h3 { color: var(--primary-dark); margin-bottom: 1rem; font-size: 1.4rem; }
-        .intl-licensing p { color: var(--dark); margin-bottom: 1.5rem; }
-        .intl-steps { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; text-align: left; }
-        body.rtl .intl-steps { text-align: right; }
-        .intl-step { flex: 1; min-width: 200px; background: white; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .intl-step strong { color: var(--primary); display: block; margin-bottom: 0.5rem; }
-        
         /* Footer */
         footer {
-            background: var(--dark);
-            color: white;
+            border-top: 1px solid var(--border-color);
             text-align: center;
-            padding: 2.5rem 2rem;
-            border-top: 4px solid var(--primary);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
         }
-        footer p { margin: 0.5rem 0; opacity: 0.9; font-size: 0.95rem; }
-        footer strong { color: white; font-weight: 600; }
-        footer a { color: var(--secondary); text-decoration: none; transition: color 0.3s; }
+        footer a { color: var(--accent-primary); text-decoration: none; transition: color 0.3s; }
         footer a:hover { color: white; }
+        
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
         
         /* Responsive */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .hero .subtitle { font-size: 1.1rem; }
+            .hero h1 { font-size: 2.2rem; }
             .section-title { font-size: 1.8rem; }
-            section { padding: 3rem 1rem; }
-            .intl-steps { flex-direction: column; }
+            .cta-buttons { flex-direction: column; width: 100%; }
+            .btn { width: 100%; justify-content: center; }
+            section { padding: 3rem 1.5rem; }
         }
-        
-        /* Animation */
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .hero-content, .feature-card, .screenshot-item { animation: fadeInUp 0.8s ease-out; }
     </style>
 </head>
 <body>
 
-<header>
+<header id="main-header">
     <div class="nav-container">
         <div class="logo">
             <span>🏗️</span>
-            <span data-en="ToolkitBIM" data-fa="ToolkitBIM">ToolkitBIM</span>
+            <span>ToolkitBIM</span>
         </div>
         <button class="lang-switch" onclick="toggleLanguage()">
-            <span id="langBtn">فارسی 🇮🇷</span>
+            <span>🌐</span>
+            <span id="langBtn">فارسی</span>
         </button>
     </div>
 </header>
 
 <section class="hero">
-    <div class="hero-content">
-        <div class="badges">
-    <span class="badge">v1.0.1</span>
-    <span class="badge" data-en="Revit 2020-2027" data-fa="رویت 2020 تا 2027">Revit 2020-2027</span>
-    <span class="badge" data-en="Windows 7/10/11" data-fa="ویندوز ۷/۱۰/۱۱">Windows 7/10/11</span>
-    <span class="badge" data-en="100% Offline" data-fa="کاملاً آفلاین">100% Offline</span>
-</div>
+    <div class="hero-content fade-in-up">
+        <div class="version-badge" data-en="✨ Version 1.1 Now Available" data-fa="✨ نسخه ۱.۱ هم‌اکنون در دسترس است">✨ Version 1.1 Now Available</div>
         
-        <h1 data-en="ToolkitBIM Quantifier" data-fa="پلاگین ToolkitBIM Quantifier">ToolkitBIM Quantifier</h1>
-        <p class="subtitle" data-en="Professional BIM Quantity Takeoff & Cost Estimation for Revit" data-fa="پلاگین حرفه‌ای متره برآورد و قیمت‌گذاری رویت">
-            Professional BIM Quantity Takeoff & Cost Estimation for Revit
+        <h1 data-en="Automate Your BIM Quantity Takeoff" data-fa="اتوماسیون حرفه‌ای متره و برآورد در رویت">Automate Your BIM Quantity Takeoff</h1>
+        <p class="subtitle" data-en="Extract accurate quantities, apply smart pricing, and generate professional PDF/Excel reports in under 60 seconds. Built for modern AEC professionals." 
+           data-fa="استخراج دقیق مقادیر، قیمت‌گذاری هوشمند و تولید گزارش‌های حرفه‌ای PDF و اکسل در کمتر از ۶۰ ثانیه. ساخته‌شده برای حرفه‌ای‌های صنعت ساختمان.">
+           Extract accurate quantities, apply smart pricing, and generate professional PDF/Excel reports in under 60 seconds.
         </p>
         
         <div class="cta-buttons">
@@ -298,147 +372,134 @@
             </a>
             <a href="https://t.me/toolkitbim" class="btn btn-secondary" target="_blank">
                 <span>💬</span>
-                <span data-en="Contact on Telegram" data-fa="تماس در تلگرام">Contact on Telegram</span>
+                <span data-en="Join Telegram Community" data-fa="عضویت در جامعه تلگرام">Join Telegram Community</span>
             </a>
         </div>
     </div>
 </section>
 
 <section>
-    <h2 class="section-title" data-en="Why BIM Quantifier Pro?" data-fa="چرا BIM Quantifier Pro؟">Why BIM Quantifier Pro?</h2>
-    <p class="section-subtitle" data-en="Transform your quantity takeoff process in minutes" data-fa="فرآیند متره برآورد خود را در چند دقیقه متحول کنید">
-        Transform your quantity takeoff process in minutes
-    </p>
-    
-    <div class="stats">
-        <div class="stats-grid">
-            <div>
-                <div class="stat-number">&lt;1</div>
-                <div class="stat-label" data-en="Minute per project" data-fa="دقیقه برای هر پروژه">Minute per project</div>
-            </div>
-            <div>
-                <div class="stat-number">100%</div>
-                <div class="stat-label" data-en="Accuracy from BIM" data-fa="دقت از مدل BIM">Accuracy from BIM</div>
-            </div>
-            <div>
-                <div class="stat-number">5+</div>
-                <div class="stat-label" data-en="Element types" data-fa="نوع عنصر">Element types</div>
-            </div>
-            <div>
-                <div class="stat-number">2</div>
-                <div class="stat-label" data-en="Languages supported" data-fa="زبان پشتیبانی می‌شود">Languages supported</div>
-            </div>
+    <div class="stats-container fade-in-up">
+        <div>
+            <div class="stat-number">&lt;1</div>
+            <div class="stat-label" data-en="Minute per project" data-fa="دقیقه برای هر پروژه">Minute per project</div>
+        </div>
+        <div>
+            <div class="stat-number">100%</div>
+            <div class="stat-label" data-en="BIM Accuracy" data-fa="دقت مبتنی بر مدل BIM">BIM Accuracy</div>
+        </div>
+        <div>
+            <div class="stat-number">5+</div>
+            <div class="stat-label" data-en="Element Categories" data-fa="دسته‌بندی عناصر">Element Categories</div>
+        </div>
+        <div>
+            <div class="stat-number">2</div>
+            <div class="stat-label" data-en="Languages" data-fa="زبان پشتیبانی‌شده">Languages</div>
         </div>
     </div>
 </section>
 
 <section>
-    <h2 class="section-title" data-en="Key Features" data-fa="قابلیت‌های کلیدی">Key Features</h2>
-    <p class="section-subtitle" data-en="Everything you need for professional quantity takeoff" data-fa="هر آنچه برای متره برآورد حرفه‌ای نیاز دارید">
-        Everything you need for professional quantity takeoff
-    </p>
+    <div class="section-header fade-in-up">
+        <h2 class="section-title" data-en="Why Choose ToolkitBIM?" data-fa="چرا ToolkitBIM؟">Why Choose ToolkitBIM?</h2>
+        <p class="section-subtitle" data-en="Designed to eliminate manual errors and save hours of repetitive work." data-fa="طراحی‌شده برای حذف خطاهای دستی و صرفه‌جویی در ساعت‌ها کار تکراری.">
+            Designed to eliminate manual errors and save hours of repetitive work.
+        </p>
+    </div>
     
     <div class="features-grid">
-        <div class="feature-card">
+        <div class="feature-card fade-in-up">
             <div class="feature-icon">🏗️</div>
-            <h3 data-en="Comprehensive Takeoff" data-fa="متره جامع">Comprehensive Takeoff</h3>
-            <p data-en="Walls, Floors, Roofs, Doors, Windows and more. Extract length, area, volume, and openings automatically." 
-               data-fa="دیوار، کف، سقف، در و پنجره و بیشتر. استخراج طول، مساحت، حجم و بازشوها به صورت خودکار.">
-            </p>
+            <h3 data-en="Comprehensive Takeoff" data-fa="متره جامع و دقیق">Comprehensive Takeoff</h3>
+            <p data-en="Automatically extract length, area, volume, and openings for Walls, Floors, Roofs, Doors, and Windows." 
+               data-fa="استخراج خودکار طول، مساحت، حجم و بازشوها برای دیوار، کف، سقف، در و پنجره با دقت بالا."></p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card fade-in-up">
             <div class="feature-icon">💰</div>
-            <h3 data-en="Smart Pricing" data-fa="قیمت‌گذاری هوشمند">Smart Pricing</h3>
-            <p data-en="Set prices by element type, apply waste factors automatically, and save pricing templates for future projects." 
-               data-fa="تعیین قیمت بر اساس نوع عنصر، اعمال خودکار ضریب ضایعات و ذخیره الگوهای قیمت برای پروژه‌های آینده.">
-            </p>
+            <h3 data-en="Smart Pricing Engine" data-fa="موتور قیمت‌گذاری هوشمند">Smart Pricing Engine</h3>
+            <p data-en="Define unit prices, apply automatic waste factors, and save customizable templates for future projects." 
+               data-fa="تعریف قیمت واحد، اعمال خودکار ضریب ضایعات و ذخیره الگوهای سفارشی برای پروژه‌های آینده."></p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card fade-in-up">
             <div class="feature-icon">📄</div>
-            <h3 data-en="Professional PDF Reports" data-fa="گزارش‌های PDF حرفه‌ای">Professional PDF Reports</h3>
-            <p data-en="Generate beautiful reports with your company logo, automatic dates (Shamsi/Gregorian), and color-coded tables." 
-               data-fa="تولید گزارش‌های زیبا با لوگوی شرکت شما، تاریخ خودکار (شمسی/میلادی) و جداول رنگی.">
-            </p>
+            <h3 data-en="Professional Reporting" data-fa="گزارش‌دهی حرفه‌ای">Professional Reporting</h3>
+            <p data-en="Generate branded PDF reports with your company logo, auto-dates (Shamsi/Gregorian), and color-coded tables." 
+               data-fa="تولید گزارش‌های PDF با لوگوی شرکت شما، تاریخ خودکار (شمسی/میلادی) و جداول رنگی و خوانا."></p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card fade-in-up">
             <div class="feature-icon">📊</div>
-            <h3 data-en="Visual Dashboard" data-fa="داشبورد بصری">Visual Dashboard</h3>
-            <p data-en="Pie charts for cost distribution, bar charts for comparison, and real-time visualization of your data." 
-               data-fa="نمودار دایره‌ای برای توزیع هزینه، نمودار میله‌ای برای مقایسه و تجسم بلادرنگ داده‌های شما.">
-            </p>
+            <h3 data-en="Visual Analytics" data-fa="تحلیل بصری داده‌ها">Visual Analytics</h3>
+            <p data-en="Built-in pie and bar charts for instant cost distribution analysis and real-time data visualization." 
+               data-fa="نمودارهای دایره‌ای و میله‌ای داخلی برای تحلیل فوری توزیع هزینه و تجسم بلادرنگ داده‌ها."></p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card fade-in-up">
             <div class="feature-icon">📊</div>
-            <h3 data-en="Excel Export" data-fa="خروجی اکسل">Excel Export</h3>
-            <p data-en="CSV/Excel export with standard UTF-8 encoding, fully compatible with accounting software." 
-               data-fa="خروجی CSV/Excel با انکدینگ استاندارد UTF-8، کاملاً سازگار با نرم‌افزارهای حسابداری.">
-            </p>
+            <h3 data-en="Seamless Excel Export" data-fa="خروجی اکسل بدون نقص">Seamless Excel Export</h3>
+            <p data-en="Export to CSV/Excel with standard UTF-8 encoding, ensuring 100% compatibility with accounting software." 
+               data-fa="خروجی CSV/Excel با انکدینگ استاندارد UTF-8، کاملاً سازگار با نرم‌افزارهای حسابداری و متره."></p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card fade-in-up">
             <div class="feature-icon">🌍</div>
-            <h3 data-en="Multi-Language" data-fa="چندزبانه">Multi-Language</h3>
+            <h3 data-en="Native Multi-Language" data-fa="پشتیبانی بومی چندزبانه">Native Multi-Language</h3>
             <p data-en="Full Persian (RTL + Shamsi Calendar) & English (LTR + Gregorian Calendar) support out of the box." 
-               data-fa="پشتیبانی کامل از فارسی (راست‌چین + تقویم شمسی) و انگلیسی (چپ‌چین + تقویم میلادی).">
-            </p>
+               data-fa="پشتیبانی کامل و بومی از فارسی (راست‌چین + تقویم شمسی) و انگلیسی (چپ‌چین + تقویم میلادی)."></p>
         </div>
     </div>
 </section>
 
-<section class="screenshots">
-    <h2 class="section-title" data-en="See It In Action" data-fa="محیط برنامه و گزارش‌ها را ببینید">See It In Action</h2>
-    <p class="section-subtitle" data-en="Professional interface and beautiful reports in under a minute" data-fa="رابط کاربری حرفه‌ای و گزارش‌های زیبا در کمتر از یک دقیقه">
-        Professional interface and beautiful reports in under a minute
-    </p>
+<section>
+    <div class="section-header fade-in-up">
+        <h2 class="section-title" data-en="See It In Action" data-fa="محیط برنامه را از نزدیک ببینید">See It In Action</h2>
+        <p class="section-subtitle" data-en="A glimpse into the streamlined workflow and beautiful outputs." data-fa="نگاهی به گردش کار روان و خروجی‌های زیبای پلاگین.">
+            A glimpse into the streamlined workflow and beautiful outputs.
+        </p>
+    </div>
     
-    <div style="max-width: 900px; margin: 0 auto;">
-        <!-- English Demo Video -->
-        <video id="demo-video-en" class="lang-en" width="100%" height="500" controls preload="metadata" style="border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: block; background: #000;">
+    <div class="demo-container fade-in-up">
+        <!-- English Demo -->
+        <video id="demo-video-en" class="lang-en" controls preload="metadata" style="display: block;">
             <source src="demo-en.mp4" type="video/mp4">
             Your browser does not support the video tag.
         </video>
-
-        <!-- Persian Demo Video -->
-        <video id="demo-video-fa" class="lang-fa" width="100%" height="500" controls preload="metadata" style="border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: none; background: #000;">
+        <!-- Persian Demo -->
+        <video id="demo-video-fa" class="lang-fa" controls preload="metadata" style="display: none;">
             <source src="demo-fa.mp4" type="video/mp4">
             مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
         </video>
-        
-        <p style="text-align: center; margin-top: 1rem; color: var(--gray); font-size: 0.9rem;">
-            <span data-en="💡 Tip: Click the play button to watch the demo" data-fa="💡 نکته: برای مشاهده دمو، روی دکمه پخش کلیک کنید">💡 Tip: Click the play button to watch the demo</span>
-        </p>
     </div>
 
-    <!-- اسکرین‌شات‌ها با ارتفاع یکسان -->
-    <div class="screenshot-grid" style="margin-top: 3rem;">
+    <div class="screenshot-grid fade-in-up">
         <div class="screenshot-item">
-            <img src="Screenshots/main-window-EN.png" alt="Main Interface" style="height: 250px; object-fit: cover;">
-            <div class="screenshot-caption" data-en="Main Dashboard" data-fa="داشبورد اصلی">Main Dashboard</div>
+            <img src="Screenshots/main-window-EN.png" alt="Main Dashboard">
+            <div class="screenshot-caption" data-en="Intuitive Main Dashboard" data-fa="داشبورد اصلی کاربرپسند">Intuitive Main Dashboard</div>
         </div>
         <div class="screenshot-item">
-            <img src="Screenshots/report-sample-EN-1.png" alt="PDF Report" style="height: 250px; object-fit: cover;">
-            <div class="screenshot-caption" data-en="Professional PDF Report" data-fa="گزارش PDF حرفه‌ای">Professional PDF Report</div>
+            <img src="Screenshots/report-sample-EN-1.png" alt="PDF Report">
+            <div class="screenshot-caption" data-en="Professional PDF Report" data-fa="گزارش PDF حرفه‌ای و تمیز">Professional PDF Report</div>
         </div>
         <div class="screenshot-item">
-            <img src="Screenshots/report-sample-EN-3.png" alt="Charts" style="height: 250px; object-fit: cover;">
+            <img src="Screenshots/report-sample-EN-3.png" alt="Charts">
             <div class="screenshot-caption" data-en="Visual Charts & Analytics" data-fa="نمودارها و تحلیل‌های بصری">Visual Charts & Analytics</div>
         </div>
         <div class="screenshot-item">
-            <img src="Screenshots/excel-output.png" alt="Excel Export" style="height: 250px; object-fit: cover;">
-            <div class="screenshot-caption" data-en="Excel/CSV Export" data-fa="خروجی اکسل">Excel/CSV Export</div>
+            <img src="Screenshots/excel-output.png" alt="Excel Export">
+            <div class="screenshot-caption" data-en="Structured Excel Export" data-fa="خروجی اکسل ساختاریافته">Structured Excel Export</div>
         </div>
     </div>
 </section>
 
-<section class="contact">
-    <h2 class="section-title" data-en="Get In Touch" data-fa="تماس با ما">Get In Touch</h2>
-    <p class="section-subtitle" data-en="We're here to help you succeed" data-fa="ما اینجا هستیم تا به موفقیت شما کمک کنیم">
-        We're here to help you succeed
-    </p>
+<section>
+    <div class="section-header fade-in-up">
+        <h2 class="section-title" data-en="Get In Touch" data-fa="ارتباط با ما">Get In Touch</h2>
+        <p class="section-subtitle" data-en="We are here to support your BIM workflow." data-fa="ما اینجا هستیم تا از گردش کار BIM شما پشتیبانی کنیم.">
+            We are here to support your BIM workflow.
+        </p>
+    </div>
     
-    <div class="contact-grid">
+    <div class="contact-grid fade-in-up">
         <a href="mailto:mj.qahremani@gmail.com" class="contact-card">
             <div class="contact-icon">📧</div>
-            <h4 data-en="Email" data-fa="ایمیل">Email</h4>
+            <h4 data-en="Email Support" data-fa="پشتیبانی ایمیل">Email Support</h4>
             <p>mj.qahremani@gmail.com</p>
         </a>
         <a href="https://t.me/toolkitbim" class="contact-card" target="_blank">
@@ -454,40 +515,43 @@
         <a href="https://github.com/dotnetbim/toolkitbim-quantifier" class="contact-card" target="_blank">
             <div class="contact-icon">🐙</div>
             <h4>GitHub</h4>
-            <p data-en="View Source & Docs" data-fa="مشاهده مستندات">View Source & Docs</p>
-        </a>
+            <p data-en="Source & Documentation" data-fa="منبع و مستندات">Source & Documentation</p>
+        </a</a>
     </div>
 
-    <!-- International Licensing Section (Professional Crypto Workflow) -->
-    <div class="intl-licensing">
-        <h3 data-en="🌍 International Enterprise Licensing" data-fa="🌍 صدور لایسنس بین‌المللی (ویژه خارج از کشور)">🌍 International Enterprise Licensing</h3>
-        <p data-en="We accept secure cryptocurrency payments (USDT - TRC20) for international clients. Follow our streamlined process:" 
-           data-fa="ما پرداخت امن با رمز ارز (USDT - شبکه TRC20) را برای مشتریان بین‌المللی می‌پذیریم. فرآیند سیستماتیک ما به شرح زیر است:">
+    <!-- International Licensing Section -->
+    <div class="licensing-section fade-in-up">
+        <h3 data-en="🌍 International Enterprise Licensing" data-fa="🌍 لایسنس بین‌المللی (ویژه خارج از کشور)">🌍 International Enterprise Licensing</h3>
+        <p data-en="We accept secure cryptocurrency payments (USDT - TRC20) for international clients, ensuring a seamless and private activation process." 
+           data-fa="ما پرداخت امن با رمز ارز (USDT - شبکه TRC20) را برای مشتریان بین‌المللی می‌پذیریم تا فرآیندی روان و امن را تضمین کنیم.">
         </p>
-        <div class="intl-steps">
-            <div class="intl-step">
-                <strong data-en="1. Request Invoice" data-fa="۱. درخواست فاکتور">1. Request Invoice</strong>
-                <span data-en="Contact us via Email or Telegram to request a formal pricing invoice." 
-                      data-fa="از طریق ایمیل یا تلگرام برای دریافت فاکتور رسمی قیمت تماس بگیرید."></span>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h4 data-en="Request Invoice" data-fa="درخواست فاکتور">Request Invoice</h4>
+                <p data-en="Contact us via Email or Telegram to request a formal pricing invoice for your region." 
+                   data-fa="از طریق ایمیل یا تلگرام برای دریافت فاکتور رسمی متناسب با منطقه خود تماس بگیرید."></p>
             </div>
-            <div class="intl-step">
-                <strong data-en="2. Secure Payment" data-fa="۲. پرداخت امن">2. Secure Payment</strong>
-                <span data-en="Receive our official USDT (TRC20) wallet address and complete the transfer." 
-                      data-fa="آدرس کیف پول رسمی USDT (شبکه TRC20) را دریافت و انتقال را انجام دهید."></span>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h4 data-en="Secure Payment" data-fa="پرداخت امن">Secure Payment</h4>
+                <p data-en="Receive our official USDT (TRC20) wallet address and complete the transfer securely." 
+                   data-fa="آدرس کیف پول رسمی USDT (شبکه TRC20) را دریافت و انتقال را به صورت امن انجام دهید."></p>
             </div>
-            <div class="intl-step">
-                <strong data-en="3. Activation" data-fa="۳. فعال‌سازی">3. Activation</strong>
-                <span data-en="Send the Transaction Hash (TxID) and your Hardware ID. License delivered within 24h." 
-                      data-fa="شناسه تراکنش (TxID) و Hardware ID خود را ارسال کنید. لایسنس ظرف ۲۴ ساعت تحویل داده می‌شود."></span>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h4 data-en="Instant Activation" data-fa="فعال‌سازی سریع">Instant Activation</h4>
+                <p data-en="Send the Transaction Hash (TxID) and your Hardware ID. Your license key will be delivered within 24 hours." 
+                   data-fa="شناسه تراکنش (TxID) و Hardware ID خود را ارسال کنید. کلید لایسنس شما ظرف ۲۴ ساعت تحویل داده می‌شود."></p>
             </div>
         </div>
     </div>
 </section>
 
 <footer>
-    <p><strong>© 2026-2027 ToolKitBIM.</strong></p>
-    <p data-en="Developed by Mohamad Javad Ghahremani." data-fa="توسعه یافته توسط محمد جواد قهرمانی.">Developed by Mohamad Javad Ghahremani.</p>
-    <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.7;">
+    <p><strong>© 2024-2027 ToolKitBIM.</strong> <span data-en="All rights reserved." data-fa="تمامی حقوق محفوظ است.">All rights reserved.</span></p>
+    <p style="margin-top: 0.5rem;" data-en="Developed with ❤️ by Mohamad Javad Ghahremani." data-fa="توسعه یافته با ❤️ توسط محمد جواد قهرمانی.">Developed with ❤️ by Mohamad Javad Ghahremani.</p>
+    <p style="margin-top: 1.5rem; font-size: 0.85rem;">
         <a href="https://github.com/dotnetbim/toolkitbim-quantifier" target="_blank">GitHub Repository</a> • 
         <a href="mailto:mj.qahremani@gmail.com">Support</a>
     </p>
@@ -496,10 +560,20 @@
 <script>
     let currentLang = 'en';
     
-    // اجرای اولیه هنگام لود صفحه
+    // Initialize
     document.addEventListener('DOMContentLoaded', function() {
-        // تنظیم زبان پیش‌فرض
         updateLanguage();
+        setupScrollAnimations();
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
     });
     
     function toggleLanguage() {
@@ -508,32 +582,47 @@
     }
     
     function updateLanguage() {
-        document.body.classList.toggle('rtl', currentLang === 'fa');
+        const isFa = currentLang === 'fa';
+        document.body.classList.toggle('rtl', isFa);
         document.documentElement.lang = currentLang;
         
-        // Update all translatable text elements
+        // Update text content
         document.querySelectorAll('[data-en]').forEach(el => {
             el.textContent = el.getAttribute(`data-${currentLang}`);
         });
         
-        // Update language button text
-        document.getElementById('langBtn').textContent = currentLang === 'en' ? 'فارسی 🇮🇷' : 'English 🇬🇧';
+        // Update button
+        document.getElementById('langBtn').textContent = isFa ? 'English 🇬🇧' : 'فارسی 🇮🇷';
 
-        // Show/Hide Demo Videos based on language
+        // Toggle Videos
         const videoEn = document.getElementById('demo-video-en');
         const videoFa = document.getElementById('demo-video-fa');
-        
         if (videoEn && videoFa) {
-            if (currentLang === 'en') {
-                videoEn.style.display = 'block';
-                videoFa.style.display = 'none';
-                videoEn.pause();
-            } else {
+            if (isFa) {
                 videoEn.style.display = 'none';
+                videoEn.pause();
                 videoFa.style.display = 'block';
+            } else {
+                videoFa.style.display = 'none';
                 videoFa.pause();
+                videoEn.style.display = 'block';
             }
         }
+    }
+
+    // Scroll Animation Observer
+    function setupScrollAnimations() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
     }
 </script>
 
