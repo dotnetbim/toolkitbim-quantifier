@@ -4,11 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050810">
-  <meta name="description" content="ToolkitBIM Quantifier — Redefining BIM quantity takeoff and cost estimation for Revit.">
+  <meta name="description" content="ToolkitBIM Quantifier — Redefining BIM quantity takeoff, cost estimation, and model intelligence for Revit.">
   <meta property="og:title" content="ToolkitBIM Quantifier | Redefining BIM Takeoff">
   <meta property="og:description" content="Turn BIM models into structured quantities, precise cost insights, and professional reports in under 60 seconds.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://raw.githubusercontent.com/dotnetbim/toolkitbim-quantifier/main/Screenshots/main-window-EN.png">
   <title>ToolkitBIM Quantifier | Redefining BIM Takeoff</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +25,7 @@
       --accent: #3b82f6;
       --accent-glow: rgba(59, 130, 246, 0.25);
       --cyan: #22d3ee;
+      --gold: #e7c98b;
       --max: 1200px;
       --radius: 20px;
     }
@@ -36,18 +36,16 @@
     body {
       background-color: var(--bg);
       background-image: 
-        radial-gradient(800px 600px at 80% -10%, rgba(59, 130, 246, 0.15), transparent 60%),
-        radial-gradient(600px 500px at -10% 40%, rgba(34, 211, 238, 0.08), transparent 60%);
+        radial-gradient(800px 600px at 80% -10%, rgba(59, 130, 246, 0.12), transparent 60%),
+        radial-gradient(600px 500px at -10% 40%, rgba(34, 211, 238, 0.06), transparent 60%);
       color: var(--ink);
       font-family: "Inter", sans-serif;
       line-height: 1.7;
       overflow-x: hidden;
     }
     
-    body.rtl {
-      font-family: "Vazirmatn", "Inter", sans-serif;
-      direction: rtl;
-    }
+    body.rtl { font-family: "Vazirmatn", "Inter", sans-serif; direction: rtl; }
+    body.rtl h1, body.rtl h2, body.rtl h3 { letter-spacing: 0; }
     
     a { color: inherit; text-decoration: none; transition: 0.3s; }
     button { font: inherit; cursor: pointer; }
@@ -55,65 +53,29 @@
     .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
     
     /* Topbar */
-    .topbar {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(5, 8, 16, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-    }
+    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(5, 8, 16, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
     .nav { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    
     .brand { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.03em; }
-    .mark {
-      width: 40px; height: 40px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--cyan));
-      display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1.1rem;
-      box-shadow: 0 8px 24px var(--accent-glow);
-    }
+    .mark { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--cyan)); display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1.1rem; box-shadow: 0 8px 24px var(--accent-glow); }
     .brand small { display: block; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.15em; font-weight: 600; margin-top: -4px; }
     
     .nav-actions { display: flex; align-items: center; gap: 12px; }
-    select {
-      background: var(--panel); color: var(--ink); border: 1px solid var(--line);
-      border-radius: 10px; padding: 10px 14px; outline: none; font-family: inherit; font-size: 0.9rem;
-    }
+    select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; outline: none; font-family: inherit; font-size: 0.9rem; }
     
     /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      border-radius: 12px; padding: 14px 24px; font-weight: 700; font-size: 0.95rem;
-      border: 1px solid transparent; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; padding: 14px 24px; font-weight: 700; font-size: 0.95rem; border: 1px solid transparent; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     .btn:hover { transform: translateY(-2px); }
-    
-    .primary {
-      background: linear-gradient(135deg, var(--accent), #2563eb);
-      color: #fff; box-shadow: 0 12px 32px var(--accent-glow);
-    }
+    .primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; box-shadow: 0 12px 32px var(--accent-glow); }
     .primary:hover { box-shadow: 0 16px 40px rgba(59, 130, 246, 0.4); }
-    
     .ghost { border-color: var(--line); background: rgba(255,255,255,0.03); color: var(--ink); }
     .ghost:hover { background: rgba(255,255,255,0.08); border-color: var(--muted); }
 
     /* Hero */
     .hero { padding: 100px 0 80px; text-align: center; position: relative; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      border: 1px solid rgba(34, 211, 238, 0.3); background: rgba(34, 211, 238, 0.08);
-      color: var(--cyan); padding: 8px 16px; border-radius: 99px;
-      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px;
-    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(34, 211, 238, 0.3); background: rgba(34, 211, 238, 0.08); color: var(--cyan); padding: 8px 16px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px; }
     .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.15); }
-    
-    h1 {
-      font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -0.05em;
-      margin: 0 auto 24px; max-width: 900px;
-    }
-    .gradient {
-      background: linear-gradient(100deg, #fff 10%, var(--cyan) 50%, var(--accent) 90%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    
+    h1 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -0.05em; margin: 0 auto 24px; max-width: 900px; }
+    .gradient { background: linear-gradient(100deg, #fff 10%, var(--cyan) 50%, var(--accent) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .lead { font-size: 1.2rem; color: var(--muted); max-width: 700px; margin: 0 auto 40px; line-height: 1.8; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
     
@@ -124,48 +86,72 @@
     h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15; letter-spacing: -0.04em; margin-bottom: 20px; }
     .section-head p { color: var(--muted); font-size: 1.1rem; }
 
-    /* Features */
+    /* Features Grid */
     .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-    .feature {
-      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 32px; transition: all 0.3s; position: relative; overflow: hidden;
-    }
+    .feature { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; transition: all 0.3s; position: relative; overflow: hidden; }
     .feature:hover { transform: translateY(-6px); border-color: rgba(59, 130, 246, 0.4); background: var(--panel-hover); }
-    .feature::before {
-      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--cyan)); opacity: 0; transition: 0.3s;
-    }
+    .feature::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent), var(--cyan)); opacity: 0; transition: 0.3s; }
     .feature:hover::before { opacity: 1; }
-    
-    .icon {
-      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-      background: rgba(59, 130, 246, 0.1); color: var(--accent); font-size: 1.4rem; margin-bottom: 20px;
-    }
+    .icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(59, 130, 246, 0.1); color: var(--accent); font-size: 1.4rem; margin-bottom: 20px; }
     .feature h3 { margin-bottom: 12px; font-size: 1.15rem; font-weight: 700; }
     .feature p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
 
-    /* Showcase / Screenshots */
-    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-    .shot {
-      border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel);
-      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; min-height: 280px;
-    }
+    /* Split Section (Intelligence) */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .checks { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 16px; }
+    .checks li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink); font-size: 1.05rem; }
+    .checks li::before { content: "✓"; color: var(--cyan); font-weight: 900; font-size: 1.2rem; margin-top: -2px; }
+    
+    .panel { border: 1px solid var(--line); background: linear-gradient(145deg, #14233a, #0e1728); border-radius: 24px; padding: 32px; box-shadow: 0 24px 70px rgba(0,0,0,0.3); }
+    .panel-top { display: flex; justify-content: space-between; gap: 15px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 17px; margin-bottom: 24px; }
+    .panel-top strong { font-size: 1rem; color: var(--ink); }
+    .tag { font-size: 0.7rem; color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.3); padding: 5px 10px; border-radius: 99px; background: rgba(34, 211, 238, 0.05); }
+    
+    .score { display: flex; align-items: center; gap: 20px; }
+    .ring { width: 90px; height: 90px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--cyan) 0 82%, #26384e 82%); position: relative; flex-shrink: 0; }
+    .ring::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #14233a; }
+    .ring b { position: relative; font-size: 1.4rem; color: var(--ink); }
+    .score p { font-size: 0.9rem; color: var(--muted); margin: 4px 0; }
+    
+    .issue { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; color: var(--ink); }
+    .issue:last-child { border: 0; }
+    .status { color: var(--gold); font-weight: 600; }
+    .status.check { color: var(--cyan); }
+    .status.info { color: var(--muted); }
+    .note { font-size: 0.8rem; color: var(--muted); margin-top: 20px; font-style: italic; opacity: 0.8; }
+
+    /* Workflow */
+    .workflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+    .step { border: 1px solid var(--line); background: rgba(255,255,255,0.02); border-radius: 17px; padding: 28px 24px; counter-increment: step; position: relative; transition: 0.3s; }
+    .step:hover { border-color: rgba(59, 130, 246, 0.3); background: rgba(255,255,255,0.04); }
+    .step::before { content: "0" counter(step); display: block; color: var(--cyan); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.1em; margin-bottom: 20px; }
+    .step h3 { font-size: 1.1rem; margin: 0 0 10px; color: var(--ink); }
+    .step p { color: var(--muted); font-size: 0.9rem; margin: 0; line-height: 1.6; }
+
+    /* Showcase */
+    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .shot { border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 260px; transition: 0.3s; }
+    .shot:hover { border-color: rgba(34, 211, 238, 0.3); transform: translateY(-4px); }
     .shot small { color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; font-size: 0.75rem; }
-    .shot h3 { font-size: 1.4rem; margin: 16px 0 10px; font-weight: 700; }
-    .shot p { color: var(--muted); font-size: 0.95rem; }
-    .shot-visual {
-      margin-top: 20px; height: 120px; background: rgba(255,255,255,0.03); border-radius: 12px;
-      display: grid; place-items: center; color: var(--muted); font-size: 2rem; border: 1px dashed var(--line);
-    }
+    .shot h3 { font-size: 1.3rem; margin: 16px 0 10px; font-weight: 700; color: var(--ink); }
+    .shot p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+    .shot-visual { margin-top: 20px; height: 60px; background: rgba(255,255,255,0.03); border-radius: 12px; display: grid; place-items: center; color: var(--muted); font-size: 1.2rem; font-weight: 700; letter-spacing: 0.1em; border: 1px dashed var(--line); }
 
     /* CTA Section */
-    .cta-section {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(34, 211, 238, 0.05));
-      border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 28px; padding: 60px 40px;
-      text-align: center; margin-top: 40px;
-    }
+    .cta-section { background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(34, 211, 238, 0.05)); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 28px; padding: 60px 40px; text-align: center; margin-top: 40px; }
     .cta-section h2 { margin-bottom: 16px; }
     .cta-section p { color: var(--muted); max-width: 600px; margin: 0 auto 32px; font-size: 1.1rem; }
+    .cta-actions { display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin: 0 auto; }
+
+    /* FAQ */
+    .faq { max-width: 850px; margin: 0 auto; display: grid; gap: 12px; }
+    details { background: rgba(255,255,255,0.02); border: 1px solid var(--line); border-radius: 14px; padding: 0; overflow: hidden; transition: 0.3s; }
+    details[open] { border-color: rgba(59, 130, 246, 0.3); background: rgba(255,255,255,0.04); }
+    summary { cursor: pointer; font-weight: 700; color: var(--ink); padding: 20px 24px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.5rem; color: var(--cyan); font-weight: 300; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); margin: 0; padding: 0 24px 24px; font-size: 0.95rem; line-height: 1.7; }
 
     /* Footer */
     footer { border-top: 1px solid var(--line); padding: 48px 0; color: var(--muted); font-size: 0.9rem; }
@@ -173,11 +159,11 @@
     .footlinks { display: flex; gap: 24px; }
     .footlinks a:hover { color: var(--cyan); }
 
-    /* RTL Adjustments */
-    body.rtl h1, body.rtl h2, body.rtl h3 { letter-spacing: 0; }
-    body.rtl .feature::before { left: auto; right: 0; }
-
     /* Responsive */
+    @media(max-width: 900px) {
+      .split { grid-template-columns: 1fr; }
+      .workflow { grid-template-columns: repeat(2, 1fr); }
+    }
     @media(max-width: 768px) {
       .nav { height: 70px; }
       .brand { font-size: 1rem; }
@@ -187,8 +173,14 @@
       .hero-actions { flex-direction: column; width: 100%; }
       .btn { width: 100%; }
       .section { padding: 60px 0; }
+      .workflow { grid-template-columns: 1fr; }
       .foot { flex-direction: column; text-align: center; }
+      .footlinks { flex-direction: column; gap: 12px; }
     }
+    
+    /* Animation */
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
@@ -204,21 +196,25 @@
         <option value="en">English</option>
         <option value="fa">فارسی</option>
         <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="ru">Русский</option>
         <option value="ar">العربية</option>
       </select>
+      <a class="btn primary" href="https://github.com/dotnetbim/toolkitbim-quantifier/releases/latest" target="_blank" style="padding: 10px 18px; font-size: 0.85rem;">
+        📥 <span data-i="headerDownload">Download</span>
+      </a>
     </div>
   </div>
 </header>
 
 <main id="home">
   <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow"><span class="pulse"></span><span data-i="eyebrow">Version 1.1 is now live</span></div>
+    <div class="wrap fade-in">
+      <div class="eyebrow"><span class="pulse"></span><span data-i="eyebrow">Version 1.1.0 is now live</span></div>
       <h1><span class="gradient" data-i="heroTitle">Redefining BIM Quantity Takeoff.</span></h1>
-      <p class="lead" data-i="heroLead">Transform your Revit models into structured quantities, precise cost insights, and professional reports in under 60 seconds. Built for modern AEC professionals.</p>
+      <p class="lead" data-i="heroLead">A complete BIM Quantity, Cost & Project Intelligence solution. Turn your Revit models into structured quantities, precise cost insights, and professional reports in under 60 seconds.</p>
       
       <div class="hero-actions">
-        <!-- DIRECT DOWNLOAD LINK -->
         <a class="btn primary" href="https://github.com/dotnetbim/toolkitbim-quantifier/releases/latest" target="_blank">
           <span>📥</span> <span data-i="downloadBtn">Download Latest Release</span>
         </a>
@@ -231,42 +227,105 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head">
-        <div class="kicker" data-i="capKicker">Core Capabilities</div>
-        <h2 data-i="capTitle">Everything you need for professional estimation.</h2>
-        <p data-i="capLead">A connected workflow that brings quantity takeoff, cost planning, and model validation into one seamless experience.</p>
+      <div class="section-head fade-in">
+        <div class="kicker" data-i="capKicker">One connected workflow</div>
+        <h2 data-i="capTitle">From model information to project intelligence.</h2>
+        <p data-i="capLead">Bring quantity takeoff, cost estimation, validation, and project comparison into a connected professional workflow.</p>
       </div>
       
       <div class="feature-grid">
-        <article class="feature">
-          <div class="icon">🏗️</div>
-          <h3 data-i="f1t">Smart Revit Takeoff</h3>
-          <p data-i="f1p">Automatically extract precise quantities for walls, floors, roofs, doors, windows, and MEP categories directly from your live model.</p>
+        <article class="feature fade-in">
+          <div class="icon">⌂</div>
+          <h3 data-i="f1t">Revit + IFC Takeoff</h3>
+          <p data-i="f1p">Work with Revit and IFC models to extract quantities across walls, floors, roofs, doors, windows, and supported MEP categories.</p>
         </article>
-        <article class="feature">
-          <div class="icon">💰</div>
-          <h3 data-i="f2t">Cost & Pricing Engine</h3>
-          <p data-i="f2p">Define unit prices, apply automatic waste factors, and save customizable pricing templates for future projects.</p>
+        <article class="feature fade-in">
+          <div class="icon">▦</div>
+          <h3 data-i="f2t">Structural & Finishes</h3>
+          <p data-i="f2p">Bring structural work and architectural finishes into a coordinated takeoff workflow, with discipline-aware quantity organization.</p>
         </article>
-        <article class="feature">
-          <div class="icon">📄</div>
-          <h3 data-i="f3t">Professional Reporting</h3>
-          <p data-i="f3p">Generate branded PDF reports with your company logo, auto-dates (Shamsi/Gregorian), and color-coded, presentation-ready tables.</p>
+        <article class="feature fade-in">
+          <div class="icon">◈</div>
+          <h3 data-i="f3t">Cost & Materials Engine</h3>
+          <p data-i="f3p">Manage material rates, pricing lists, waste factors, and cost updates. Import and export price data seamlessly through Excel.</p>
         </article>
-        <article class="feature">
-          <div class="icon">📊</div>
-          <h3 data-i="f4t">Visual Analytics</h3>
-          <p data-i="f4p">Built-in pie and bar charts for instant cost distribution analysis and real-time data visualization right inside Revit.</p>
+        <article class="feature fade-in">
+          <div class="icon">◎</div>
+          <h3 data-i="f4t">BIM Health Check</h3>
+          <p data-i="f4p">Review model quality with categorized findings, severity levels, scoring, and guided recommendations to support model reliability.</p>
         </article>
-        <article class="feature">
-          <div class="icon">📊</div>
-          <h3 data-i="f5t">Seamless Excel Export</h3>
-          <p data-i="f5p">Export to CSV/Excel with standard UTF-8 encoding, ensuring 100% compatibility with external accounting and estimation software.</p>
+        <article class="feature fade-in">
+          <div class="icon">⇄</div>
+          <h3 data-i="f5t">Design Advisor</h3>
+          <p data-i="f5p">Compare project alternatives by cost, area, material efficiency, and productivity — and understand the criteria behind each result.</p>
         </article>
-        <article class="feature">
-          <div class="icon">🌍</div>
-          <h3 data-i="f6t">Native Multi-Language</h3>
-          <p data-i="f6p">Full Persian (RTL + Shamsi Calendar) and English (LTR + Gregorian) support out of the box, with more languages coming.</p>
+        <article class="feature fade-in">
+          <div class="icon">▤</div>
+          <h3 data-i="f6t">Professional Deliverables</h3>
+          <p data-i="f6p">Create presentation-ready PDF and Excel outputs with configurable branding, charts, tables, and signature areas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split fade-in">
+      <div class="copy">
+        <div class="kicker" data-i="intelKicker">Beyond extraction</div>
+        <h2 data-i="intelTitle">Understand the model. Evaluate the options. Make informed decisions.</h2>
+        <p data-i="intelLead" style="color: var(--muted); margin-bottom: 24px;">ToolkitBIM is designed to make BIM information more useful throughout quantity surveying, cost planning, and project evaluation — not simply to export a list of elements.</p>
+        <ul class="checks">
+          <li data-i="c1">Inspect model findings with severity and impact context.</li>
+          <li data-i="c2">Select relevant model elements from reported issues.</li>
+          <li data-i="c3">Explore how evaluation criteria affect project rankings.</li>
+          <li data-i="c4">Adapt measurement rules, units, and currencies to project workflows.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="panel-top">
+          <strong data-i="healthPanel">MODEL HEALTH OVERVIEW</strong>
+          <span class="tag" data-i="illustrative">Illustrative UI concept</span>
+        </div>
+        <div class="score">
+          <div class="ring"><b>82</b></div>
+          <div>
+            <strong data-i="healthScore" style="font-size: 1.1rem; color: var(--ink);">Model assessment</strong>
+            <p data-i="healthDesc">A summarized view of model findings and quality indicators.</p>
+          </div>
+        </div>
+        <div style="margin-top: 24px;">
+          <div class="issue"><span data-i="issue1">Coordination observations</span><span class="status" data-i="review">Review</span></div>
+          <div class="issue"><span data-i="issue2">Parameter consistency</span><span class="status check" data-i="check">Check</span></div>
+          <div class="issue"><span data-i="issue3">Minor recommendations</span><span class="status info" data-i="info">Information</span></div>
+        </div>
+        <p class="note" data-i="healthNote">Illustrative presentation only — actual scores and findings depend on the model and configured checks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head fade-in">
+        <div class="kicker" data-i="workflowKicker">A practical process</div>
+        <h2 data-i="workflowTitle">A connected path from BIM model to deliverable.</h2>
+        <p data-i="workflowLead">A clear workflow helps teams move from model information to reviewable quantities and project insight.</p>
+      </div>
+      <div class="workflow fade-in">
+        <article class="step">
+          <h3 data-i="s1t">Connect a model</h3>
+          <p data-i="s1p">Open a supported Revit or IFC project.</p>
+        </article>
+        <article class="step">
+          <h3 data-i="s2t">Extract quantities</h3>
+          <p data-i="s2p">Organize model quantities across supported disciplines.</p>
+        </article>
+        <article class="step">
+          <h3 data-i="s3t">Review & evaluate</h3>
+          <p data-i="s3p">Check model findings, costs, and project alternatives.</p>
+        </article>
+        <article class="step">
+          <h3 data-i="s4t">Deliver results</h3>
+          <p data-i="s4p">Prepare professional PDF and Excel outputs.</p>
         </article>
       </div>
     </div>
@@ -274,32 +333,41 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head">
-        <div class="kicker" data-i="adaptKicker">Built for flexibility</div>
-        <h2 data-i="adaptTitle">Adapts to your regional and project standards.</h2>
+      <div class="section-head fade-in">
+        <div class="kicker" data-i="adaptKicker">Built for varied workflows</div>
+        <h2 data-i="adaptTitle">Flexible across regions, teams, and project requirements.</h2>
+        <p data-i="adaptLead">Configure the experience around the way your projects are measured, priced, and presented.</p>
       </div>
-      <div class="showcase-grid">
+      <div class="showcase-grid fade-in">
         <article class="shot">
           <div>
             <small data-i="shot1k">LOCALIZATION</small>
-            <h3 data-i="shot1t">True Multi-Language Support</h3>
-            <p data-i="shot1p">English, Persian, German, and Arabic interfaces with correct text direction and calendar systems.</p>
+            <h3 data-i="shot1t">Six interface languages.</h3>
+            <p data-i="shot1p">English, Persian, German, French, Russian, and Arabic across the application and supported outputs.</p>
           </div>
-          <div class="shot-visual">EN · FA · DE · AR</div>
+          <div class="shot-visual">EN · FA · DE · FR · RU · AR</div>
         </article>
         <article class="shot">
           <div>
             <small data-i="shot2k">PROJECT SETTINGS</small>
-            <h3 data-i="shot2t">Custom Rules & Units</h3>
-            <p data-i="shot2p">Adjust measurement rules, metric/imperial units, and currency presentation to match your local standards.</p>
+            <h3 data-i="shot2t">Rules, units, and currencies.</h3>
+            <p data-i="shot2p">Adjust measurement and estimating rules, metric or imperial units, and currency presentation for project needs.</p>
           </div>
           <div class="shot-visual">m² · ft² · € · $</div>
         </article>
         <article class="shot">
           <div>
+            <small data-i="shot3k">PROJECT COMPARISON</small>
+            <h3 data-i="shot3t">See what drives the result.</h3>
+            <p data-i="shot3p">Compare alternatives and explore how cost, area, materials, and productivity influence their ranking.</p>
+          </div>
+          <div class="shot-visual">A / B / C</div>
+        </article>
+        <article class="shot">
+          <div>
             <small data-i="shot4k">REPORTING</small>
-            <h3 data-i="shot4t">Client-Ready Deliverables</h3>
-            <p data-i="shot4p">Use structured tables, visual summaries, and branded report layouts for seamless project communication.</p>
+            <h3 data-i="shot4t">Present the work professionally.</h3>
+            <p data-i="shot4p">Use structured tables, visual summaries, and branded report layouts for project communication.</p>
           </div>
           <div class="shot-visual">PDF + XLSX</div>
         </article>
@@ -308,13 +376,50 @@
   </section>
 
   <section class="section">
-    <div class="wrap">
+    <div class="wrap fade-in">
       <div class="cta-section">
-        <h2 data-i="ctaTitle">Ready to transform your workflow?</h2>
-        <p data-i="ctaLead">Join the growing community of BIM professionals who save hours every week with ToolkitBIM Quantifier.</p>
-        <a class="btn primary" href="https://github.com/dotnetbim/toolkitbim-quantifier/releases/latest" target="_blank">
-          <span>🚀</span> <span data-i="downloadBtn2">Download v1.1 Now</span>
-        </a>
+        <div class="kicker" data-i="evalKicker" style="margin-bottom: 16px;">Pre-release programme</div>
+        <h2 data-i="evalTitle">Help shape the next chapter of ToolkitBIM.</h2>
+        <p data-i="evalLead">The current build is entering a controlled private evaluation with selected BIM and AEC professionals. If you would like to discuss evaluation access, product capabilities, or a potential collaboration, get in touch.</p>
+        <p class="note" data-i="evalNote" style="margin-bottom: 32px;">Private evaluation access is provided individually. This page does not publish a public installer or promise immediate access.</p>
+        <div class="cta-actions">
+          <a class="btn primary" href="mailto:mj.qahremani@gmail.com?subject=ToolkitBIM%20Quantifier%20%E2%80%94%20Private%20Evaluation%20Request">
+            <span data-i="evalEmail">Request evaluation access ↗</span>
+          </a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/mohamad-qahremani-0a581b3b2" target="_blank">
+            <span data-i="evalLinkedin">Connect on LinkedIn ↗</span>
+          </a>
+          <a class="btn ghost" href="https://t.me/toolkitbim" target="_blank">
+            <span data-i="evalTelegram">Telegram contact ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head fade-in">
+        <div class="kicker" data-i="faqKicker">A few useful details</div>
+        <h2 data-i="faqTitle">Frequently asked questions</h2>
+      </div>
+      <div class="faq fade-in">
+        <details>
+          <summary data-i="q1">Which model formats does ToolkitBIM support?</summary>
+          <p data-i="a1">The current product supports Revit and IFC workflows. Specific compatibility should be confirmed against the published version and supported host environment.</p>
+        </details>
+        <details>
+          <summary data-i="q2">Does ToolkitBIM replace professional review?</summary>
+          <p data-i="a2">No. It supports quantity, cost, and model review workflows. Users remain responsible for checking project assumptions, model suitability, and final deliverables.</p>
+        </details>
+        <details>
+          <summary data-i="q3">Can project rules and units be configured?</summary>
+          <p data-i="a3">Yes. The application provides configurable measurement and estimating rules, unit settings, and currency presentation.</p>
+        </details>
+        <details>
+          <summary data-i="q4">How can I request a private evaluation?</summary>
+          <p data-i="a4">Use the email link above and briefly introduce your role, organization, and intended evaluation workflow. Access is coordinated individually.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -339,103 +444,141 @@
 <script>
 const translations = {
   en: {
-    eyebrow: "Version 1.1 is now live",
-    heroTitle: "Redefining BIM Quantity Takeoff.",
-    heroLead: "Transform your Revit models into structured quantities, precise cost insights, and professional reports in under 60 seconds. Built for modern AEC professionals.",
-    downloadBtn: "Download Latest Release",
-    githubBtn: "View on GitHub",
-    capKicker: "Core Capabilities",
-    capTitle: "Everything you need for professional estimation.",
-    capLead: "A connected workflow that brings quantity takeoff, cost planning, and model validation into one seamless experience.",
-    f1t: "Smart Revit Takeoff", f1p: "Automatically extract precise quantities for walls, floors, roofs, doors, windows, and MEP categories directly from your live model.",
-    f2t: "Cost & Pricing Engine", f2p: "Define unit prices, apply automatic waste factors, and save customizable pricing templates for future projects.",
-    f3t: "Professional Reporting", f3p: "Generate branded PDF reports with your company logo, auto-dates (Shamsi/Gregorian), and color-coded, presentation-ready tables.",
-    f4t: "Visual Analytics", f4p: "Built-in pie and bar charts for instant cost distribution analysis and real-time data visualization right inside Revit.",
-    f5t: "Seamless Excel Export", f5p: "Export to CSV/Excel with standard UTF-8 encoding, ensuring 100% compatibility with external accounting and estimation software.",
-    f6t: "Native Multi-Language", f6p: "Full Persian (RTL + Shamsi Calendar) and English (LTR + Gregorian) support out of the box, with more languages coming.",
-    adaptKicker: "Built for flexibility",
-    adaptTitle: "Adapts to your regional and project standards.",
-    shot1k: "LOCALIZATION", shot1t: "True Multi-Language Support", shot1p: "English, Persian, German, and Arabic interfaces with correct text direction and calendar systems.",
-    shot2k: "PROJECT SETTINGS", shot2t: "Custom Rules & Units", shot2p: "Adjust measurement rules, metric/imperial units, and currency presentation to match your local standards.",
-    shot4k: "REPORTING", shot4t: "Client-Ready Deliverables", shot4p: "Use structured tables, visual summaries, and branded report layouts for seamless project communication.",
-    ctaTitle: "Ready to transform your workflow?",
-    ctaLead: "Join the growing community of BIM professionals who save hours every week with ToolkitBIM Quantifier.",
-    downloadBtn2: "Download v1.1 Now",
+    headerDownload: "Download", eyebrow: "Version 1.1.0 is now live", heroTitle: "Redefining BIM Quantity Takeoff.", heroLead: "A complete BIM Quantity, Cost & Project Intelligence solution. Turn your Revit models into structured quantities, precise cost insights, and professional reports in under 60 seconds.", downloadBtn: "Download Latest Release", githubBtn: "View on GitHub",
+    capKicker: "One connected workflow", capTitle: "From model information to project intelligence.", capLead: "Bring quantity takeoff, cost estimation, validation, and project comparison into a connected professional workflow.",
+    f1t: "Revit + IFC Takeoff", f1p: "Work with Revit and IFC models to extract quantities across walls, floors, roofs, doors, windows, and supported MEP categories.",
+    f2t: "Structural & Finishes", f2p: "Bring structural work and architectural finishes into a coordinated takeoff workflow, with discipline-aware quantity organization.",
+    f3t: "Cost & Materials Engine", f3p: "Manage material rates, pricing lists, waste factors, and cost updates. Import and export price data seamlessly through Excel.",
+    f4t: "BIM Health Check", f4p: "Review model quality with categorized findings, severity levels, scoring, and guided recommendations to support model reliability.",
+    f5t: "Design Advisor", f5p: "Compare project alternatives by cost, area, material efficiency, and productivity — and understand the criteria behind each result.",
+    f6t: "Professional Deliverables", f6p: "Create presentation-ready PDF and Excel outputs with configurable branding, charts, tables, and signature areas.",
+    intelKicker: "Beyond extraction", intelTitle: "Understand the model. Evaluate the options. Make informed decisions.", intelLead: "ToolkitBIM is designed to make BIM information more useful throughout quantity surveying, cost planning, and project evaluation — not simply to export a list of elements.",
+    c1: "Inspect model findings with severity and impact context.", c2: "Select relevant model elements from reported issues.", c3: "Explore how evaluation criteria affect project rankings.", c4: "Adapt measurement rules, units, and currencies to project workflows.",
+    healthPanel: "MODEL HEALTH OVERVIEW", illustrative: "Illustrative UI concept", healthScore: "Model assessment", healthDesc: "A summarized view of model findings and quality indicators.", issue1: "Coordination observations", issue2: "Parameter consistency", issue3: "Minor recommendations", review: "Review", check: "Check", info: "Information", healthNote: "Illustrative presentation only — actual scores and findings depend on the model and configured checks.",
+    workflowKicker: "A practical process", workflowTitle: "A connected path from BIM model to deliverable.", workflowLead: "A clear workflow helps teams move from model information to reviewable quantities and project insight.",
+    s1t: "Connect a model", s1p: "Open a supported Revit or IFC project.", s2t: "Extract quantities", s2p: "Organize model quantities across supported disciplines.", s3t: "Review & evaluate", s3p: "Check model findings, costs, and project alternatives.", s4t: "Deliver results", s4p: "Prepare professional PDF and Excel outputs.",
+    adaptKicker: "Built for varied workflows", adaptTitle: "Flexible across regions, teams, and project requirements.", adaptLead: "Configure the experience around the way your projects are measured, priced, and presented.",
+    shot1k: "LOCALIZATION", shot1t: "Six interface languages.", shot1p: "English, Persian, German, French, Russian, and Arabic across the application and supported outputs.",
+    shot2k: "PROJECT SETTINGS", shot2t: "Rules, units, and currencies.", shot2p: "Adjust measurement and estimating rules, metric or imperial units, and currency presentation for project needs.",
+    shot3k: "PROJECT COMPARISON", shot3t: "See what drives the result.", shot3p: "Compare alternatives and explore how cost, area, materials, and productivity influence their ranking.",
+    shot4k: "REPORTING", shot4t: "Present the work professionally.", shot4p: "Use structured tables, visual summaries, and branded report layouts for project communication.",
+    evalKicker: "Pre-release programme", evalTitle: "Help shape the next chapter of ToolkitBIM.", evalLead: "The current build is entering a controlled private evaluation with selected BIM and AEC professionals. If you would like to discuss evaluation access, product capabilities, or a potential collaboration, get in touch.", evalNote: "Private evaluation access is provided individually. This page does not publish a public installer or promise immediate access.", evalEmail: "Request evaluation access ↗", evalLinkedin: "Connect on LinkedIn ↗", evalTelegram: "Telegram contact ↗",
+    faqKicker: "A few useful details", faqTitle: "Frequently asked questions", q1: "Which model formats does ToolkitBIM support?", a1: "The current product supports Revit and IFC workflows. Specific compatibility should be confirmed against the published version and supported host environment.", q2: "Does ToolkitBIM replace professional review?", a2: "No. It supports quantity, cost, and model review workflows. Users remain responsible for checking project assumptions, model suitability, and final deliverables.", q3: "Can project rules and units be configured?", a3: "Yes. The application provides configurable measurement and estimating rules, unit settings, and currency presentation.", q4: "How can I request a private evaluation?", a4: "Use the email link above and briefly introduce your role, organization, and intended evaluation workflow. Access is coordinated individually.",
     footerLine: "Redefining BIM Takeoff."
   },
   fa: {
-    eyebrow: "نسخه ۱.۱ هم‌اکنون منتشر شد",
-    heroTitle: "تحولی در متره و برآورد هوشمند.",
-    heroLead: "تبدیل مدل‌های رویت به داده‌های ساختاریافته، برآورد دقیق هزینه و گزارش‌های حرفه‌ای در کمتر از ۶۰ ثانیه. ساخته‌شده برای حرفه‌ای‌های صنعت ساختمان.",
-    downloadBtn: "دانلود آخرین نسخه",
-    githubBtn: "مشاهده در گیت‌هاب",
-    capKicker: "قابلیت‌های کلیدی",
-    capTitle: "هر آنچه برای برآورد حرفه‌ای نیاز دارید.",
-    capLead: "گردش کاری یکپارچه که متره، برآورد هزینه و اعتبارسنجی مدل را در یک تجربه روان به هم متصل می‌کند.",
-    f1t: "متره هوشمند رویت", f1p: "استخراج خودکار و دقیق مقادیر دیوار، کف، سقف، در، پنجره و دسته‌های تأسیساتی مستقیماً از مدل زنده شما.",
-    f2t: "موتور قیمت‌گذاری", f2p: "تعریف قیمت واحد، اعمال خودکار ضریب ضایعات و ذخیره الگوهای قیمت‌گذاری سفارشی برای پروژه‌های آینده.",
-    f3t: "گزارش‌دهی حرفه‌ای", f3p: "تولید گزارش‌های PDF با لوگوی شرکت شما، تاریخ خودکار (شمسی/میلادی) و جداول رنگی و آماده ارائه.",
-    f4t: "تحلیل بصری داده‌ها", f4p: "نمودارهای دایره‌ای و میله‌ای داخلی برای تحلیل فوری توزیع هزینه و تجسم بلادرنگ داده‌ها در محیط رویت.",
-    f5t: "خروجی اکسل بدون نقص", f5p: "خروجی CSV/Excel با انکدینگ استاندارد UTF-8، کاملاً سازگار با نرم‌افزارهای حسابداری و متره خارجی.",
-    f6t: "پشتیبانی بومی چندزبانه", f6p: "پشتیبانی کامل از فارسی (راست‌چین + تقویم شمسی) و انگلیسی (چپ‌چین + تقویم میلادی) به صورت پیش‌فرض.",
-    adaptKicker: "طراحی‌شده برای انعطاف",
-    adaptTitle: "سازگار با استانداردهای منطقه‌ای و پروژه شما.",
-    shot1k: "چندزبانگی", shot1t: "پشتیبانی واقعی از زبان‌های مختلف", shot1p: "رابط کاربری فارسی، انگلیسی، آلمانی و عربی با جهت متن و سیستم تقویم کاملاً صحیح.",
-    shot2k: "تنظیمات پروژه", shot2t: "قواعد و واحدهای سفارشی", shot2p: "تنظیم قواعد متره، واحدهای متریک یا امپریال و نمایش ارز متناسب با استانداردهای محلی شما.",
-    shot4k: "گزارش‌دهی", shot4t: "خروجی‌های آماده ارائه به کارفرما", shot4p: "استفاده از جداول ساختاریافته، خلاصه‌های بصری و قالب گزارش دارای هویت برند شما.",
-    ctaTitle: "آماده متحول کردن گردش کار خود هستید؟",
-    ctaLead: "به جامعه رو به رشد حرفه‌ای‌های BIM بپیوندید که هر هفته ساعت‌ها در زمان خود صرفه‌جویی می‌کنند.",
-    downloadBtn2: "دانلود نسخه ۱.۱",
+    headerDownload: "دانلود", eyebrow: "نسخه ۱.۱.۰ هم‌اکنون منتشر شد", heroTitle: "تحولی در متره و برآورد هوشمند.", heroLead: "راهکار جامع متره، برآورد هزینه و هوشمندی پروژه مبتنی بر BIM. مدل‌های رویت خود را در کمتر از ۶۰ ثانیه به مقادیر ساختاریافته، تحلیل دقیق هزینه و گزارش‌های حرفه‌ای تبدیل کنید.", downloadBtn: "دانلود آخرین نسخه", githubBtn: "مشاهده در گیت‌هاب",
+    capKicker: "یک گردش‌کار یکپارچه", capTitle: "از اطلاعات مدل تا هوشمندی پروژه.", capLead: "متره، برآورد هزینه، اعتبارسنجی مدل و مقایسه پروژه‌ها را در یک گردش‌کار حرفه‌ای به هم متصل کنید.",
+    f1t: "متره Revit و IFC", f1p: "کار با مدل‌های Revit و IFC و استخراج مقادیر دیوارها، کف‌ها، سقف‌ها، درها، پنجره‌ها و دسته‌های پشتیبانی‌شده تأسیسات.",
+    f2t: "سفت‌کاری و نازک‌کاری", f2p: "ترکیب عملیات سازه‌ای و نازک‌کاری معماری در یک فرآیند متره هماهنگ و دسته‌بندی‌شده.",
+    f3t: "موتور هزینه و مصالح", f3p: "مدیریت نرخ مصالح، فهرست قیمت، ضرایب پرت و به‌روزرسانی هزینه‌ها با امکان ورود و خروج اطلاعات از Excel.",
+    f4t: "BIM Health Check", f4p: "بررسی کیفیت مدل با یافته‌های دسته‌بندی‌شده، سطوح اهمیت، امتیازدهی و پیشنهادهای اصلاحی هدایت‌شده.",
+    f5t: "Design Advisor", f5p: "مقایسه گزینه‌های پروژه بر اساس هزینه، مساحت، بهره‌وری مصالح و عملکرد و مشاهده معیارهای مؤثر بر نتیجه.",
+    f6t: "خروجی‌های حرفه‌ای", f6p: "تهیه خروجی‌های PDF و Excel مناسب ارائه، همراه با هویت بصری، نمودارها، جداول و محل امضا.",
+    intelKicker: "فراتر از استخراج داده", intelTitle: "مدل را بشناسید؛ گزینه‌ها را ارزیابی کنید؛ آگاهانه تصمیم بگیرید.", intelLead: "ToolkitBIM طراحی شده تا اطلاعات BIM در متره، برنامه‌ریزی هزینه و ارزیابی پروژه کاربردی‌تر شود؛ نه اینکه صرفاً فهرستی از عناصر صادر کند.",
+    c1: "بررسی یافته‌های مدل همراه با شدت و میزان اثر.", c2: "انتخاب عناصر مرتبط مدل از طریق موارد گزارش‌شده.", c3: "بررسی تأثیر معیارهای ارزیابی بر رتبه‌بندی پروژه‌ها.", c4: "تنظیم قواعد متره، واحدها و نمایش ارز برای نیاز پروژه.",
+    healthPanel: "نمای کلی سلامت مدل", illustrative: "نمای مفهومی رابط کاربری", healthScore: "ارزیابی مدل", healthDesc: "نمایی خلاصه از یافته‌ها و شاخص‌های کیفیت مدل.", issue1: "موارد هماهنگی", issue2: "یکپارچگی پارامترها", issue3: "پیشنهادهای جزئی", review: "بازبینی", check: "بررسی", info: "اطلاعات", healthNote: "این تصویر صرفاً مفهومی است؛ امتیازها و یافته‌های واقعی به مدل و کنترل‌های تنظیم‌شده بستگی دارند.",
+    workflowKicker: "یک فرآیند کاربردی", workflowTitle: "مسیر یکپارچه از مدل BIM تا خروجی نهایی.", workflowLead: "یک گردش‌کار روشن به تیم‌ها کمک می‌کند اطلاعات مدل را به مقادیر قابل بررسی و بینش پروژه تبدیل کنند.",
+    s1t: "اتصال مدل", s1p: "باز کردن پروژه پشتیبانی‌شده Revit یا IFC.", s2t: "استخراج مقادیر", s2p: "سازمان‌دهی مقادیر مدل در رشته‌های پشتیبانی‌شده.", s3t: "بررسی و ارزیابی", s3p: "بررسی یافته‌های مدل، هزینه‌ها و گزینه‌های پروژه.", s4t: "تحویل نتایج", s4p: "تهیه خروجی‌های حرفه‌ای PDF و Excel.",
+    adaptKicker: "متناسب با گردش‌کارهای متنوع", adaptTitle: "انعطاف‌پذیر برای مناطق، تیم‌ها و نیازهای مختلف پروژه.", adaptLead: "تجربه کار را با شیوه متره، قیمت‌گذاری و ارائه پروژه‌های خود هماهنگ کنید.",
+    shot1k: "چندزبانگی", shot1t: "شش زبان رابط کاربری.", shot1p: "انگلیسی، فارسی، آلمانی، فرانسوی، روسی و عربی در برنامه و خروجی‌های پشتیبانی‌شده.",
+    shot2k: "تنظیمات پروژه", shot2t: "قواعد، واحدها و ارزها.", shot2p: "تنظیم قواعد متره و برآورد، واحدهای متریک یا امپریال و نمایش ارز متناسب با پروژه.",
+    shot3k: "مقایسه پروژه", shot3t: "عوامل مؤثر بر نتیجه را ببینید.", shot3p: "مقایسه گزینه‌ها و بررسی تأثیر هزینه، مساحت، مصالح و بهره‌وری بر رتبه‌بندی.",
+    shot4k: "گزارش‌دهی", shot4t: "نتایج را حرفه‌ای ارائه کنید.", shot4p: "استفاده از جداول ساختاریافته، خلاصه‌های بصری و قالب گزارش دارای هویت برند.",
+    evalKicker: "برنامه پیش از انتشار", evalTitle: "در شکل‌گیری فصل بعدی ToolkitBIM مشارکت کنید.", evalLead: "نسخه فعلی وارد مرحله ارزیابی خصوصی و کنترل‌شده با حضور متخصصان منتخب BIM و AEC می‌شود. برای گفت‌وگو درباره دسترسی ارزیابی، قابلیت‌های محصول یا همکاری احتمالی با ما در تماس باشید.", evalNote: "دسترسی ارزیابی خصوصی به‌صورت موردی هماهنگ می‌شود. این صفحه فایل نصب عمومی منتشر نمی‌کند و دسترسی فوری را تضمین نمی‌کند.", evalEmail: "درخواست دسترسی ارزیابی ↗", evalLinkedin: "ارتباط در لینکدین ↗", evalTelegram: "ارتباط تلگرام ↗",
+    faqKicker: "چند نکته کاربردی", faqTitle: "پرسش‌های متداول", q1: "ToolkitBIM از چه فرمت‌هایی پشتیبانی می‌کند؟", a1: "نسخه فعلی از گردش‌کارهای Revit و IFC پشتیبانی می‌کند. سازگاری دقیق باید با نسخه منتشرشده و محیط میزبان پشتیبانی‌شده تطبیق داده شود.", q2: "آیا ToolkitBIM جایگزین بررسی تخصصی می‌شود؟", a2: "خیر. این محصول از فرآیندهای متره، هزینه و بررسی مدل پشتیبانی می‌کند. بررسی فرضیات پروژه، مناسب بودن مدل و خروجی نهایی همچنان بر عهده کاربران است.", q3: "آیا قواعد پروژه و واحدها قابل تنظیم هستند؟", a3: "بله. برنامه امکان تنظیم قواعد متره و برآورد، واحدها و نحوه نمایش ارز را فراهم می‌کند.", q4: "چطور درخواست ارزیابی خصوصی بدهم؟", a4: "از لینک ایمیل بالا استفاده کنید و نقش، سازمان و گردش‌کار موردنظر خود برای ارزیابی را کوتاه معرفی کنید. دسترسی به‌صورت موردی هماهنگ می‌شود.",
     footerLine: "تحولی در متره و برآورد هوشمند."
   },
   de: {
-    eyebrow: "Version 1.1 ist jetzt live",
-    heroTitle: "BIM-Mengenermittlung neu definiert.",
-    heroLead: "Verwandeln Sie Ihre Revit-Modelle in strukturierte Mengen, präzise Kosteneinblicke und professionelle Berichte in unter 60 Sekunden.",
-    downloadBtn: "Neueste Version herunterladen",
-    githubBtn: "Auf GitHub ansehen",
-    capKicker: "Hauptfunktionen",
-    capTitle: "Alles, was Sie für eine professionelle Schätzung benötigen.",
-    capLead: "Ein durchgängiger Workflow, der Mengenermittlung, Kostenplanung und Modellprüfung vereint.",
-    f1t: "Intelligente Revit-Mengenermittlung", f1p: "Extrahieren Sie automatisch präzise Mengen für Wände, Decken, Dächer, Türen, Fenster und TGA-Kategorien.",
-    f2t: "Kosten- & Preismodul", f2p: "Definieren Sie Einheitspreise, wenden Sie Verschnittfaktoren an und speichern Sie Vorlagen für zukünftige Projekte.",
-    f3t: "Professionelle Berichte", f3p: "Erstellen Sie PDF-Berichte mit Ihrem Firmenlogo, automatischen Daten und farblich gekennzeichneten Tabellen.",
-    f4t: "Visuelle Analytik", f4p: "Integrierte Kreis- und Balkendiagramme zur sofortigen Kostenanalyse und Echtzeit-Datenvisualisierung in Revit.",
-    f5t: "Nahtloser Excel-Export", f5p: "Exportieren Sie nach CSV/Excel mit UTF-8-Kodierung für 100% Kompatibilität mit externer Software.",
-    f6t: "Native Mehrsprachigkeit", f6p: "Volle Unterstützung für Englisch und weitere Sprachen, mit korrekter Textrichtung und Kalender.",
-    adaptKicker: "Für maximale Flexibilität",
-    adaptTitle: "Passt sich Ihren regionalen und projektbezogenen Standards an.",
-    shot1k: "LOKALISIERUNG", shot1t: "Echte Mehrsprachigkeit", shot1p: "Schnittstellen auf Englisch, Persisch, Deutsch und Arabisch mit korrekter Textrichtung.",
-    shot2k: "PROJEKTEINSTELLUNGEN", shot2t: "Benutzerdefinierte Regeln & Einheiten", shot2p: "Passen Sie Messregeln, metrische/imperiale Einheiten und die Währungsdarstellung an.",
-    shot4k: "BERICHTE", shot4t: "Präsentationsfähige Ergebnisse", shot4p: "Verwenden Sie strukturierte Tabellen und gebrandete Berichtslayouts.",
-    ctaTitle: "Bereit, Ihren Workflow zu transformieren?",
-    ctaLead: "Schließen Sie sich der wachsenden Community von BIM-Profis an, die jede Woche Stunden sparen.",
-    downloadBtn2: "Jetzt v1.1 herunterladen",
+    headerDownload: "Herunterladen", eyebrow: "Version 1.1.0 ist jetzt live", heroTitle: "BIM-Mengenermittlung neu definiert.", heroLead: "Eine umfassende Lösung für BIM-Mengen, Kosten und Projektintelligenz. Verwandeln Sie Ihre Revit-Modelle in strukturierte Mengen, präzise Kosteneinblicke und professionelle Berichte in unter 60 Sekunden.", downloadBtn: "Neueste Version herunterladen", githubBtn: "Auf GitHub ansehen",
+    capKicker: "Ein durchgängiger Workflow", capTitle: "Von Modellinformationen zur Projektintelligenz.", capLead: "Mengenermittlung, Kostenschätzung, Modellprüfung und Projektvergleich in einem professionellen Workflow verbinden.",
+    f1t: "Revit + IFC Mengenermittlung", f1p: "Mengen aus Revit- und IFC-Modellen für Wände, Decken, Dächer, Türen, Fenster und unterstützte TGA-Kategorien ermitteln.",
+    f2t: "Rohbau & Ausbau", f2p: "Rohbauarbeiten und architektonischen Ausbau in einem abgestimmten, fachbezogenen Mengenermittlungsprozess zusammenführen.",
+    f3t: "Kosten- & Materialmodul", f3p: "Materialpreise, Preislisten, Verschnittfaktoren und Kostenaktualisierungen verwalten. Preisdaten über Excel importieren und exportieren.",
+    f4t: "BIM Health Check", f4p: "Modellqualität mit kategorisierten Befunden, Schweregraden, Bewertung und geführten Empfehlungen prüfen.",
+    f5t: "Design Advisor", f5p: "Projektvarianten nach Kosten, Fläche, Materialeffizienz und Produktivität vergleichen und die Bewertungskriterien nachvollziehen.",
+    f6t: "Professionelle Ergebnisse", f6p: "Präsentationsfähige PDF- und Excel-Ausgaben mit Branding, Diagrammen, Tabellen und Signaturfeldern erstellen.",
+    intelKicker: "Mehr als Datenextraktion", intelTitle: "Modell verstehen. Optionen bewerten. Fundiert entscheiden.", intelLead: "ToolkitBIM macht BIM-Informationen für Mengenermittlung, Kostenplanung und Projektbewertung nutzbar — nicht nur für den Export einer Elementliste.",
+    c1: "Modellbefunde mit Schweregrad und Auswirkung prüfen.", c2: "Zugehörige Modellelemente aus gemeldeten Problemen auswählen.", c3: "Einfluss von Bewertungskriterien auf Projektrangfolgen untersuchen.", c4: "Messregeln, Einheiten und Währungsdarstellung anpassen.",
+    healthPanel: "MODELLGESUNDHEIT", illustrative: "Illustratives UI-Konzept", healthScore: "Modellbewertung", healthDesc: "Zusammenfassung von Modellbefunden und Qualitätsindikatoren.", issue1: "Koordinationshinweise", issue2: "Parameterkonsistenz", issue3: "Kleinere Empfehlungen", review: "Prüfen", check: "Kontrolle", info: "Information", healthNote: "Nur eine illustrative Darstellung — tatsächliche Bewertungen und Befunde hängen vom Modell und den konfigurierten Prüfungen ab.",
+    workflowKicker: "Ein praxisnaher Prozess", workflowTitle: "Ein durchgängiger Weg vom BIM-Modell zum Ergebnis.", workflowLead: "Ein klarer Ablauf führt von Modellinformationen zu prüfbaren Mengen und Projekterkenntnissen.",
+    s1t: "Modell verbinden", s1p: "Ein unterstütztes Revit- oder IFC-Projekt öffnen.", s2t: "Mengen ermitteln", s2p: "Modellmengen über unterstützte Fachbereiche strukturieren.", s3t: "Prüfen & bewerten", s3p: "Modellbefunde, Kosten und Projektvarianten untersuchen.", s4t: "Ergebnisse liefern", s4p: "Professionelle PDF- und Excel-Ausgaben erstellen.",
+    adaptKicker: "Für unterschiedliche Workflows", adaptTitle: "Flexibel für Regionen, Teams und Projektanforderungen.", adaptLead: "Die Anwendung an die Mess-, Preis- und Präsentationsanforderungen Ihrer Projekte anpassen.",
+    shot1k: "LOKALISIERUNG", shot1t: "Sechs Oberflächensprachen.", shot1p: "Englisch, Persisch, Deutsch, Französisch, Russisch und Arabisch in der Anwendung und unterstützten Ausgaben.",
+    shot2k: "PROJEKTEINSTELLUNGEN", shot2t: "Regeln, Einheiten und Währungen.", shot2p: "Mess- und Kalkulationsregeln, metrische oder imperiale Einheiten sowie Währungsdarstellung anpassen.",
+    shot3k: "PROJEKTVERGLEICH", shot3t: "Einflussfaktoren erkennen.", shot3p: "Varianten vergleichen und den Einfluss von Kosten, Fläche, Materialien und Produktivität auf die Rangfolge untersuchen.",
+    shot4k: "BERICHTE", shot4t: "Ergebnisse professionell präsentieren.", shot4p: "Strukturierte Tabellen, visuelle Zusammenfassungen und gebrandete Berichtslayouts verwenden.",
+    evalKicker: "Programm vor Veröffentlichung", evalTitle: "Gestalten Sie das nächste Kapitel von ToolkitBIM mit.", evalLead: "Der aktuelle Build geht in eine kontrollierte private Evaluierung mit ausgewählten BIM- und AEC-Fachleuten. Kontaktieren Sie uns für Evaluierungszugang, Produktinformationen oder mögliche Zusammenarbeit.", evalNote: "Der private Evaluierungszugang wird individuell abgestimmt. Auf dieser Seite wird kein öffentlicher Installer bereitgestellt und kein sofortiger Zugang zugesagt.", evalEmail: "Evaluierungszugang anfragen ↗", evalLinkedin: "Auf LinkedIn vernetzen ↗", evalTelegram: "Telegram-Kontakt ↗",
+    faqKicker: "Einige hilfreiche Details", faqTitle: "Häufig gestellte Fragen", q1: "Welche Modellformate unterstützt ToolkitBIM?", a1: "Das aktuelle Produkt unterstützt Revit- und IFC-Workflows. Die genaue Kompatibilität ist anhand der veröffentlichten Version und der unterstützten Host-Umgebung zu prüfen.", q2: "Ersetzt ToolkitBIM die fachliche Prüfung?", a2: "Nein. Es unterstützt Workflows für Mengen, Kosten und Modellprüfung. Die Verantwortung für Projektannahmen, Modelleignung und finale Ergebnisse bleibt bei den Anwendern.", q3: "Sind Projektregeln und Einheiten konfigurierbar?", a3: "Ja. Die Anwendung bietet konfigurierbare Mess- und Kalkulationsregeln, Einheiten und Währungsdarstellung.", q4: "Wie kann ich eine private Evaluierung anfragen?", a4: "Nutzen Sie den E-Mail-Link und nennen Sie kurz Ihre Rolle, Organisation und den geplanten Evaluierungsworkflow. Der Zugang wird individuell abgestimmt.",
     footerLine: "BIM-Mengenermittlung neu definiert."
   },
+  fr: {
+    headerDownload: "Télécharger", eyebrow: "La version 1.1.0 est disponible", heroTitle: "Redéfinir le métré BIM.", heroLead: "Une solution complète d’intelligence BIM pour les quantités, les coûts et les projets. Transformez vos modèles Revit en quantités structurées, analyses de coûts précises et rapports professionnels en moins de 60 secondes.", downloadBtn: "Télécharger la dernière version", githubBtn: "Voir sur GitHub",
+    capKicker: "Un flux de travail connecté", capTitle: "Des informations du modèle à l’intelligence projet.", capLead: "Réunissez métré, estimation des coûts, validation du modèle et comparaison de projets dans un processus professionnel intégré.",
+    f1t: "Métré Revit + IFC", f1p: "Exploitez les modèles Revit et IFC pour extraire les quantités des murs, planchers, toitures, portes, fenêtres et catégories MEP prises en charge.",
+    f2t: "Structure & finitions", f2p: "Intégrez les travaux structurels et les finitions architecturales dans un processus de métré coordonné par discipline.",
+    f3t: "Moteur coûts & matériaux", f3p: "Gérez les prix des matériaux, les bordereaux, les coefficients de perte et les mises à jour des coûts. Importez et exportez les prix via Excel.",
+    f4t: "BIM Health Check", f4p: "Évaluez la qualité du modèle avec des constats classés, des niveaux de gravité, une notation et des recommandations guidées.",
+    f5t: "Design Advisor", f5p: "Comparez les variantes selon le coût, la surface, l’efficacité des matériaux et la productivité, puis comprenez les critères du résultat.",
+    f6t: "Livrables professionnels", f6p: "Créez des documents PDF et Excel prêts à présenter, avec identité visuelle, graphiques, tableaux et zones de signature.",
+    intelKicker: "Au-delà de l’extraction", intelTitle: "Comprendre le modèle. Évaluer les options. Décider en connaissance de cause.", intelLead: "ToolkitBIM rend les informations BIM plus utiles pour le métré, la planification des coûts et l’évaluation des projets — au-delà de l’export d’une simple liste d’éléments.",
+    c1: "Examiner les constats du modèle selon leur gravité et leur impact.", c2: "Sélectionner les éléments concernés à partir des problèmes signalés.", c3: "Comprendre l’effet des critères sur le classement des projets.", c4: "Adapter les règles de métré, les unités et l’affichage des devises.",
+    healthPanel: "APERÇU DE LA SANTÉ DU MODÈLE", illustrative: "Concept d’interface illustratif", healthScore: "Évaluation du modèle", healthDesc: "Vue synthétique des constats et indicateurs de qualité.", issue1: "Observations de coordination", issue2: "Cohérence des paramètres", issue3: "Recommandations mineures", review: "À revoir", check: "Vérifier", info: "Information", healthNote: "Présentation illustrative uniquement — les scores et constats réels dépendent du modèle et des contrôles configurés.",
+    workflowKicker: "Un processus pratique", workflowTitle: "Du modèle BIM au livrable, en toute continuité.", workflowLead: "Un processus clair aide les équipes à transformer les données du modèle en quantités vérifiables et en informations projet.",
+    s1t: "Connecter un modèle", s1p: "Ouvrir un projet Revit ou IFC pris en charge.", s2t: "Extraire les quantités", s2p: "Organiser les quantités selon les disciplines prises en charge.", s3t: "Examiner & évaluer", s3p: "Vérifier les constats, les coûts et les variantes du projet.", s4t: "Livrer les résultats", s4p: "Préparer des documents PDF et Excel professionnels.",
+    adaptKicker: "Conçu pour des flux variés", adaptTitle: "Flexible selon les régions, les équipes et les projets.", adaptLead: "Adaptez l’expérience aux méthodes de métré, de tarification et de présentation de vos projets.",
+    shot1k: "LOCALISATION", shot1t: "Six langues d’interface.", shot1p: "Anglais, persan, allemand, français, russe et arabe dans l’application et les sorties prises en charge.",
+    shot2k: "PARAMÈTRES PROJET", shot2t: "Règles, unités et devises.", shot2p: "Ajustez les règles de métré et d’estimation, les unités métriques ou impériales et l’affichage des devises.",
+    shot3k: "COMPARAISON DE PROJETS", shot3t: "Comprendre les facteurs déterminants.", shot3p: "Comparez les variantes et analysez l’influence du coût, de la surface, des matériaux et de la productivité.",
+    shot4k: "RAPPORTS", shot4t: "Présenter les résultats avec professionnalisme.", shot4p: "Utilisez des tableaux structurés, des synthèses visuelles et des rapports à l’image de votre marque.",
+    evalKicker: "Programme avant lancement", evalTitle: "Participez à la prochaine étape de ToolkitBIM.", evalLead: "La version actuelle entre dans une phase d’évaluation privée et contrôlée avec des professionnels BIM et AEC sélectionnés. Contactez-nous pour discuter de l’accès, des fonctionnalités ou d’une collaboration.", evalNote: "L’accès à l’évaluation privée est organisé individuellement. Aucun installateur public n’est publié sur cette page et l’accès immédiat n’est pas garanti.", evalEmail: "Demander un accès d’évaluation ↗", evalLinkedin: "Se connecter sur LinkedIn ↗", evalTelegram: "Contact Telegram ↗",
+    faqKicker: "Quelques précisions utiles", faqTitle: "Questions fréquentes", q1: "Quels formats de modèles ToolkitBIM prend-il en charge ?", a1: "Le produit actuel prend en charge les flux Revit et IFC. La compatibilité exacte doit être vérifiée selon la version publiée et l’environnement hôte pris en charge.", q2: "ToolkitBIM remplace-t-il une vérification professionnelle ?", a2: "Non. Il accompagne les processus de métré, de coûts et de contrôle du modèle. Les utilisateurs restent responsables des hypothèses, de l’adéquation du modèle et des livrables finaux.", q3: "Les règles de projet et les unités sont-elles configurables ?", a3: "Oui. L’application propose des règles de métré et d’estimation configurables, des paramètres d’unités et l’affichage des devises.", q4: "Comment demander une évaluation privée ?", a4: "Utilisez le lien e-mail ci-dessus et présentez brièvement votre rôle, votre organisation et le processus que vous souhaitez évaluer. L’accès est coordonné individuellement.",
+    footerLine: "Redéfinir le métré BIM."
+  },
+  ru: {
+    headerDownload: "Скачать", eyebrow: "Версия 1.1.0 уже доступна", heroTitle: "Переосмысление подсчета объемов BIM.", heroLead: "Комплексное решение для BIM-объемов, стоимости и аналитики проектов. Превратите ваши модели Revit в структурированные объемы, точный анализ затрат и профессиональные отчеты менее чем за 60 секунд.", downloadBtn: "Скачать последнюю версию", githubBtn: "Посмотреть на GitHub",
+    capKicker: "Единый рабочий процесс", capTitle: "От данных модели к аналитике проекта.", capLead: "Объедините подсчет объемов, оценку стоимости, проверку модели и сравнение проектов в едином профессиональном процессе.",
+    f1t: "Подсчет для Revit + IFC", f1p: "Работайте с моделями Revit и IFC, извлекая объемы стен, перекрытий, крыш, дверей, окон и поддерживаемых категорий MEP.",
+    f2t: "Конструкции и отделка", f2p: "Объединяйте конструктивные работы и архитектурную отделку в согласованном процессе подсчета с разделением по дисциплинам.",
+    f3t: "Модуль стоимости и материалов", f3p: "Управляйте ценами материалов, прайс-листами, коэффициентами потерь и обновлением стоимости. Импортируйте и экспортируйте цены через Excel.",
+    f4t: "BIM Health Check", f4p: "Проверяйте качество модели с помощью категорий замечаний, уровней серьёзности, оценки и рекомендаций.",
+    f5t: "Design Advisor", f5p: "Сравнивайте варианты проектов по стоимости, площади, эффективности материалов и производительности, изучая критерии оценки.",
+    f6t: "Профессиональные результаты", f6p: "Создавайте готовые к презентации PDF- и Excel-отчёты с фирменным оформлением, диаграммами, таблицами и полями подписи.",
+    intelKicker: "Больше, чем извлечение данных", intelTitle: "Понимайте модель. Оценивайте варианты. Принимайте обоснованные решения.", intelLead: "ToolkitBIM помогает эффективнее использовать BIM-данные при подсчёте объёмов, планировании затрат и оценке проектов, а не только экспортировать список элементов.",
+    c1: "Анализируйте замечания модели с учётом серьёзности и влияния.", c2: "Выбирайте связанные элементы модели по найденным проблемам.", c3: "Изучайте влияние критериев оценки на рейтинг проектов.", c4: "Настраивайте правила измерений, единицы и отображение валют.",
+    healthPanel: "ОБЗОР СОСТОЯНИЯ МОДЕЛИ", illustrative: "Иллюстрация интерфейса", healthScore: "Оценка модели", healthDesc: "Сводная информация о замечаниях и показателях качества модели.", issue1: "Замечания по координации", issue2: "Согласованность параметров", issue3: "Небольшие рекомендации", review: "Проверить", check: "Контроль", info: "Информация", healthNote: "Это иллюстрация; фактические оценки и замечания зависят от модели и настроенных проверок.",
+    workflowKicker: "Практический процесс", workflowTitle: "Единый путь от BIM-модели до результата.", workflowLead: "Понятный процесс помогает преобразовать данные модели в проверяемые объёмы и аналитические выводы по проекту.",
+    s1t: "Подключить модель", s1p: "Открыть поддерживаемый проект Revit или IFC.", s2t: "Извлечь объёмы", s2p: "Организовать объёмы модели по поддерживаемым дисциплинам.", s3t: "Проверить и оценить", s3p: "Изучить замечания модели, затраты и варианты проекта.", s4t: "Подготовить результаты", s4p: "Создать профессиональные PDF- и Excel-отчёты.",
+    adaptKicker: "Для разных рабочих процессов", adaptTitle: "Гибкость для регионов, команд и требований проектов.", adaptLead: "Настройте работу с учётом методов измерения, ценообразования и представления результатов.",
+    shot1k: "ЛОКАЛИЗАЦИЯ", shot1t: "Шесть языков интерфейса.", shot1p: "Английский, персидский, немецкий, французский, русский и арабский в приложении и поддерживаемых отчётах.",
+    shot2k: "НАСТРОЙКИ ПРОЕКТА", shot2t: "Правила, единицы и валюты.", shot2p: "Настраивайте правила измерения и оценки, метрические или имперские единицы и отображение валют.",
+    shot3k: "СРАВНЕНИЕ ПРОЕКТОВ", shot3t: "Понимайте, что влияет на результат.", shot3p: "Сравнивайте варианты и изучайте влияние стоимости, площади, материалов и производительности на рейтинг.",
+    shot4k: "ОТЧЁТНОСТЬ", shot4t: "Профессиональное представление результатов.", shot4p: "Используйте структурированные таблицы, визуальные сводки и отчёты с фирменным оформлением.",
+    evalKicker: "Программа до публичного запуска", evalTitle: "Помогите сформировать следующий этап ToolkitBIM.", evalLead: "Текущая сборка проходит закрытую контролируемую оценку с участием выбранных специалистов BIM и AEC. Свяжитесь с нами, чтобы обсудить тестирование, возможности продукта или сотрудничество.", evalNote: "Доступ к закрытой оценке предоставляется индивидуально. На этой странице нет публичного установщика, и немедленный доступ не гарантируется.", evalEmail: "Запросить доступ к тестированию ↗", evalLinkedin: "Связаться в LinkedIn ↗", evalTelegram: "Связаться в Telegram ↗",
+    faqKicker: "Полезная информация", faqTitle: "Часто задаваемые вопросы", q1: "Какие форматы моделей поддерживает ToolkitBIM?", a1: "Текущий продукт поддерживает процессы Revit и IFC. Совместимость следует уточнять для опубликованной версии и поддерживаемой среды.", q2: "Заменяет ли ToolkitBIM профессиональную проверку?", a2: "Нет. Продукт поддерживает процессы подсчёта объёмов, оценки стоимости и проверки модели. Ответственность за исходные допущения, пригодность модели и итоговые документы остаётся за пользователями.", q3: "Можно ли настраивать правила проекта и единицы измерения?", a3: "Да. Приложение поддерживает настраиваемые правила измерения и оценки, единицы измерения и отображение валют.", q4: "Как запросить закрытое тестирование?", a4: "Используйте ссылку электронной почты выше и кратко укажите свою роль, организацию и предполагаемый сценарий тестирования. Доступ согласуется индивидуально.",
+    footerLine: "Переосмысление подсчета объемов BIM."
+  },
   ar: {
-    eyebrow: "الإصدار 1.1 متاح الآن",
-    heroTitle: "إعادة تعريف حصر كميات BIM.",
-    heroLead: "حوّل نماذج Revit الخاصة بك إلى كميات منظمة، ورؤى دقيقة للتكلفة، وتقارير احترافية في أقل من 60 ثانية.",
-    downloadBtn: "تحميل أحدث إصدار",
-    githubBtn: "عرض على GitHub",
-    capKicker: "القدرات الأساسية",
-    capTitle: "كل ما تحتاجه للتقدير المهني.",
-    capLead: "سير عمل مترابط يجمع بين حصر الكميات، وتخطيط التكاليف، والتحقق من النموذج في تجربة سلسة واحدة.",
-    f1t: "حصر كميات ذكي لـ Revit", f1p: "استخراج تلقائي ودقيق للكميات للجدران والأرضيات والأسقف والأبواب والنوافذ وفئات MEP مباشرة من النموذج.",
-    f2t: "محرك التكلفة والتسعير", f2p: "تحديد أسعار الوحدات، وتطبيق عوامل الهدر تلقائيًا، وحفظ قوالب التسعير القابلة للتخصيص.",
-    f3t: "إعداد تقارير احترافية", f3p: "إنشاء تقارير PDF تحمل شعار شركتك، وتواريخ تلقائية، وجداول ملونة وجاهزة للعرض.",
-    f4t: "التحليلات المرئية", f4p: "مخططات دائرية وشريطية مدمجة لتحليل فوري لتوزيع التكاليف وتصور البيانات في الوقت الفعلي داخل Revit.",
-    f5t: "تصدير سلس إلى Excel", f5p: "تصدير إلى CSV/Excel بتشفير UTF-8 القياسي، مما يضمن توافقًا بنسبة 100٪ مع برامج المحاسبة الخارجية.",
-    f6t: "دعم متعدد اللغات بشكل أصلي", f6p: "دعم كامل للغة الإنجليزية والفارسية (من اليمين إلى اليسار + التقويم الشمسي) والمزيد.",
-    adaptKicker: "صُمم للمرونة",
-    adaptTitle: "يتكيف مع معاييرك الإقليمية ومتطلبات المشروع.",
-    shot1k: "التعريب", shot1t: "دعم حقيقي متعدد اللغات", shot1p: "واجهات باللغة الإنجليزية والفارسية والألمانية والعربية مع اتجاه نص وأنظمة تقويم صحيحة.",
-    shot2k: "إعدادات المشروع", shot2t: "قواعد ووحدات مخصصة", shot2p: "اضبط قواعد القياس والوحدات المترية/الإمبراطورية وعرض العملات لتتناسب مع معاييرك المحلية.",
-    shot4k: "إعداد التقارير", shot4t: "مخرجات جاهزة للعميل", shot4p: "استخدم جداول منظمة وملخصات مرئية وتخطيطات تقارير تحمل هوية علامتك التجارية.",
-    ctaTitle: "هل أنت مستعد لتحويل سير عملك؟",
-    ctaLead: "انضم إلى المجتمع المتنامي من متخصصي BIM الذين يوفرون ساعات كل أسبوع مع ToolkitBIM Quantifier.",
-    downloadBtn2: "تحميل v1.1 الآن",
+    headerDownload: "تحميل", eyebrow: "الإصدار 1.1.0 متاح الآن", heroTitle: "إعادة تعريف حصر كميات BIM.", heroLead: "حل متكامل لحصر كميات BIM وتكاليف المشاريع وذكائها. حوّل نماذج Revit الخاصة بك إلى كميات منظمة، ورؤى دقيقة للتكلفة، وتقارير احترافية في أقل من 60 ثانية.", downloadBtn: "تحميل أحدث إصدار", githubBtn: "عرض على GitHub",
+    capKicker: "سير عمل مترابط", capTitle: "من معلومات النموذج إلى ذكاء المشروع.", capLead: "اجمع حصر الكميات وتقدير التكلفة والتحقق من النموذج ومقارنة المشاريع ضمن سير عمل مهني مترابط.",
+    f1t: "حصر كميات Revit وIFC", f1p: "استخدم نماذج Revit وIFC لاستخراج كميات الجدران والأرضيات والأسقف والأبواب والنوافذ وفئات MEP المدعومة.",
+    f2t: "الأعمال الإنشائية والتشطيبات", f2p: "اجمع الأعمال الإنشائية والتشطيبات المعمارية ضمن سير حصر منسق ومنظم حسب التخصص.",
+    f3t: "محرك التكلفة والمواد", f3p: "أدر أسعار المواد وقوائم الأسعار ونسب الهدر وتحديثات التكلفة، مع استيراد بيانات الأسعار وتصديرها عبر Excel.",
+    f4t: "BIM Health Check", f4p: "راجع جودة النموذج من خلال نتائج مصنفة ومستويات خطورة وتقييم وتوصيات إرشادية.",
+    f5t: "Design Advisor", f5p: "قارن بدائل المشاريع حسب التكلفة والمساحة وكفاءة المواد والإنتاجية، وافهم معايير التقييم وراء النتائج.",
+    f6t: "مخرجات احترافية", f6p: "أنشئ ملفات PDF وExcel جاهزة للعرض مع هوية بصرية ورسوم بيانية وجداول ومواضع للتوقيع.",
+    intelKicker: "أكثر من استخراج البيانات", intelTitle: "افهم النموذج. قيّم الخيارات. اتخذ قرارات مدروسة.", intelLead: "صُمم ToolkitBIM لجعل معلومات BIM أكثر فائدة في حصر الكميات وتخطيط التكاليف وتقييم المشاريع، وليس لمجرد تصدير قائمة بالعناصر.",
+    c1: "راجع نتائج النموذج مع فهم مستوى الخطورة والأثر.", c2: "حدد عناصر النموذج المرتبطة بالملاحظات المسجلة.", c3: "استكشف تأثير معايير التقييم على ترتيب المشاريع.", c4: "خصص قواعد القياس والوحدات وطريقة عرض العملات.",
+    healthPanel: "نظرة عامة على صحة النموذج", illustrative: "تصور توضيحي للواجهة", healthScore: "تقييم النموذج", healthDesc: "ملخص لنتائج النموذج ومؤشرات الجودة.", issue1: "ملاحظات التنسيق", issue2: "اتساق المعلمات", issue3: "توصيات بسيطة", review: "مراجعة", check: "تحقق", info: "معلومات", healthNote: "عرض توضيحي فقط — تعتمد الدرجات والنتائج الفعلية على النموذج والفحوصات التي تم إعدادها.",
+    workflowKicker: "عملية عملية", workflowTitle: "مسار مترابط من نموذج BIM إلى المخرجات.", workflowLead: "يساعد سير العمل الواضح الفرق على تحويل معلومات النموذج إلى كميات قابلة للمراجعة ورؤى للمشروع.",
+    s1t: "ربط النموذج", s1p: "افتح مشروع Revit أو IFC مدعوماً.", s2t: "استخراج الكميات", s2p: "نظم كميات النموذج عبر التخصصات المدعومة.", s3t: "المراجعة والتقييم", s3p: "راجع نتائج النموذج والتكاليف وبدائل المشروع.", s4t: "تسليم النتائج", s4p: "جهز مخرجات PDF وExcel احترافية.",
+    adaptKicker: "مصمم لسير عمل متنوع", adaptTitle: "مرونة للمناطق والفرق ومتطلبات المشاريع.", adaptLead: "خصص التجربة وفق طريقة قياس مشاريعك وتسعيرها وعرض نتائجها.",
+    shot1k: "اللغات", shot1t: "ست لغات للواجهة.", shot1p: "الإنجليزية والفارسية والألمانية والفرنسية والروسية والعربية في التطبيق والمخرجات المدعومة.",
+    shot2k: "إعدادات المشروع", shot2t: "القواعد والوحدات والعملات.", shot2p: "اضبط قواعد القياس والتقدير والوحدات المترية أو الإمبراطورية وطريقة عرض العملة.",
+    shot3k: "مقارنة المشاريع", shot3t: "اعرف العوامل المؤثرة في النتيجة.", shot3p: "قارن البدائل واستكشف تأثير التكلفة والمساحة والمواد والإنتاجية على الترتيب.",
+    shot4k: "التقارير", shot4t: "اعرض العمل باحتراف.", shot4p: "استخدم جداول منظمة وملخصات مرئية وتصاميم تقارير تحمل هوية علامتك.",
+    evalKicker: "برنامج ما قبل الإطلاق", evalTitle: "ساهم في تشكيل المرحلة القادمة من ToolkitBIM.", evalLead: "يدخل الإصدار الحالي مرحلة تقييم خاصة ومنضبطة مع مجموعة مختارة من متخصصي BIM وAEC. تواصل معنا لمناقشة الوصول للتقييم أو إمكانات المنتج أو التعاون المحتمل.", evalNote: "يتم تنسيق الوصول الخاص للتقييم بشكل فردي. لا توفر هذه الصفحة ملف تثبيت عاماً ولا تضمن الوصول الفوري.", evalEmail: "طلب الوصول للتقييم ↗", evalLinkedin: "تواصل عبر LinkedIn ↗", evalTelegram: "التواصل عبر Telegram ↗",
+    faqKicker: "معلومات مفيدة", faqTitle: "الأسئلة الشائعة", q1: "ما تنسيقات النماذج التي يدعمها ToolkitBIM؟", a1: "يدعم المنتج الحالي سير عمل Revit وIFC. يجب تأكيد التوافق المحدد وفق الإصدار المنشور وبيئة التشغيل المدعومة.", q2: "هل يحل ToolkitBIM محل المراجعة المهنية؟", a2: "لا. يدعم سير عمل حصر الكميات والتكاليف ومراجعة النموذج. وتبقى مسؤولية مراجعة افتراضات المشروع وملاءمة النموذج والمخرجات النهائية على المستخدمين.", q3: "هل يمكن تخصيص قواعد المشروع والوحدات؟", a3: "نعم. يوفر التطبيق قواعد قابلة للتخصيص للقياس والتقدير وإعدادات الوحدات وطريقة عرض العملات.", q4: "كيف يمكنني طلب تقييم خاص؟", a4: "استخدم رابط البريد الإلكتروني أعلاه واذكر باختصار دورك ومؤسستك وسير العمل الذي ترغب في تقييمه. يتم تنسيق الوصول بشكل فردي.",
     footerLine: "إعادة تعريف حصر كميات BIM."
   }
 };
@@ -460,6 +603,19 @@ document.getElementById("language").addEventListener("change", e => setLanguage(
 let preferred = "en";
 try { preferred = localStorage.getItem("toolkitbim-lang") || "en"; } catch(e) {}
 setLanguage(preferred);
+
+// Scroll Animation Observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => {
+  observer.observe(el);
+});
 </script>
 
 </body>
