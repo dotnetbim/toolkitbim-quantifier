@@ -1,629 +1,465 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ToolkitBIM Quantifier | Professional Revit Plugin</title>
-    <meta name="description" content="Automate BIM quantity takeoff and cost estimation in Revit. Generate professional PDF/Excel reports in under 60 seconds.">
-    <meta name="keywords" content="Revit plugin, BIM, quantity takeoff, cost estimation, متره برآورد, رویت, ToolKitBIM">
-    <meta name="author" content="Mohamad Javad Ghahremani">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050810">
+  <meta name="description" content="ToolkitBIM Quantifier — Redefining BIM quantity takeoff and cost estimation for Revit.">
+  <meta property="og:title" content="ToolkitBIM Quantifier | Redefining BIM Takeoff">
+  <meta property="og:description" content="Turn BIM models into structured quantities, precise cost insights, and professional reports in under 60 seconds.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://raw.githubusercontent.com/dotnetbim/toolkitbim-quantifier/main/Screenshots/main-window-EN.png">
+  <title>ToolkitBIM Quantifier | Redefining BIM Takeoff</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #050810;
+      --panel: #0f1623;
+      --panel-hover: #141e30;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: rgba(148, 163, 184, 0.1);
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.25);
+      --cyan: #22d3ee;
+      --max: 1200px;
+      --radius: 20px;
+    }
     
-    <!-- Open Graph for Beautiful Social Sharing -->
-    <meta property="og:title" content="ToolkitBIM Quantifier - Automate Revit Takeoffs">
-    <meta property="og:description" content="Professional BIM Quantity Takeoff & Cost Estimation Plugin for Autodesk Revit.">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://raw.githubusercontent.com/dotnetbim/toolkitbim-quantifier/main/Screenshots/main-window-EN.png">
-    <meta property="og:url" content="https://dotnetbim.github.io/toolkitbim-quantifier/">
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(800px 600px at 80% -10%, rgba(59, 130, 246, 0.15), transparent 60%),
+        radial-gradient(600px 500px at -10% 40%, rgba(34, 211, 238, 0.08), transparent 60%);
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
     
-    <!-- Premium Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    body.rtl {
+      font-family: "Vazirmatn", "Inter", sans-serif;
+      direction: rtl;
+    }
     
-    <style>
-        :root {
-            --bg-primary: #0B0F19;
-            --bg-secondary: #111827;
-            --bg-card: rgba(30, 41, 59, 0.6);
-            --accent-primary: #3B82F6;
-            --accent-glow: rgba(59, 130, 246, 0.4);
-            --accent-success: #10B981;
-            --text-primary: #F8FAFC;
-            --text-secondary: #94A3B8;
-            --border-color: rgba(148, 163, 184, 0.1);
-        }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        html { scroll-behavior: smooth; }
-        
-        body {
-            font-family: 'Inter', 'Vazirmatn', sans-serif;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background-color: var(--bg-primary);
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
-            overflow-x: hidden;
-        }
-        
-        body.rtl {
-            font-family: 'Vazirmatn', 'Inter', sans-serif;
-            direction: rtl;
-        }
-        
-        /* Utility: Glassmorphism */
-        .glass {
-            background: var(--bg-card);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border-color);
-        }
+    a { color: inherit; text-decoration: none; transition: 0.3s; }
+    button { font: inherit; cursor: pointer; }
+    
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(5, 8, 16, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    
+    .brand { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.03em; }
+    .mark {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1.1rem;
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+    .brand small { display: block; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.15em; font-weight: 600; margin-top: -4px; }
+    
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    select {
+      background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 10px; padding: 10px 14px; outline: none; font-family: inherit; font-size: 0.9rem;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border-radius: 12px; padding: 14px 24px; font-weight: 700; font-size: 0.95rem;
+      border: 1px solid transparent; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    
+    .primary {
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #fff; box-shadow: 0 12px 32px var(--accent-glow);
+    }
+    .primary:hover { box-shadow: 0 16px 40px rgba(59, 130, 246, 0.4); }
+    
+    .ghost { border-color: var(--line); background: rgba(255,255,255,0.03); color: var(--ink); }
+    .ghost:hover { background: rgba(255,255,255,0.08); border-color: var(--muted); }
 
-        /* Header */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding: 1rem 0;
-            transition: all 0.3s;
-        }
-        header.scrolled { background: rgba(11, 15, 25, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); }
-        
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            background: linear-gradient(135deg, #fff 0%, #94A3B8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        
-        .lang-switch {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 0.5rem 1.2rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .lang-switch:hover { background: var(--accent-primary); border-color: var(--accent-primary); }
-        
-        /* Hero Section */
-        .hero {
-            padding: 6rem 2rem 4rem;
-            text-align: center;
-            position: relative;
-        }
-        
-        .hero-content { max-width: 900px; margin: 0 auto; position: relative; z-index: 2; }
-        
-        .version-badge {
-            display: inline-block;
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--accent-success);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            padding: 0.4rem 1rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            letter-spacing: 0.5px;
-        }
-        
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-            background: linear-gradient(135deg, #FFFFFF 0%, #94A3B8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        
-        .hero .subtitle {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            margin-bottom: 2.5rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 1rem 2rem;
-            border-radius: 12px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            font-size: 1rem;
-            border: none;
-            cursor: pointer;
-        }
-        
-        .btn-primary { 
-            background: var(--accent-primary); 
-            color: white; 
-            box-shadow: 0 4px 20px var(--accent-glow);
-        }
-        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px var(--accent-glow); }
-        
-        .btn-secondary { 
-            background: rgba(255,255,255,0.05); 
-            color: var(--text-primary); 
-            border: 1px solid var(--border-color); 
-        }
-        .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: var(--text-secondary); }
-        
-        /* Sections General */
-        section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
-        
-        .section-header { text-align: center; margin-bottom: 4rem; }
-        .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-primary); }
-        .section-subtitle { color: var(--text-secondary); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
-        
-        /* Features Grid */
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-        
-        .feature-card {
-            padding: 2rem;
-            border-radius: 16px;
-            transition: all 0.3s;
-            border: 1px solid var(--border-color);
-            background: linear-gradient(180deg, rgba(30, 41, 59, 0.4) 0%, rgba(30, 41, 59, 0.1) 100%);
-        }
-        .feature-card:hover { transform: translateY(-5px); border-color: var(--accent-primary); box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5); }
-        .feature-icon { font-size: 2.5rem; margin-bottom: 1.25rem; display: inline-block; }
-        .feature-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--text-primary); font-weight: 700; }
-        .feature-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
-        
-        /* Stats */
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin: 4rem 0;
-            padding: 3rem;
-            border-radius: 24px;
-            text-align: center;
-            border: 1px solid var(--border-color);
-            background: rgba(16, 185, 129, 0.05);
-        }
-        .stat-number { font-size: 3rem; font-weight: 800; color: var(--accent-success); margin-bottom: 0.5rem; line-height: 1; }
-        .stat-label { font-size: 1rem; color: var(--text-secondary); font-weight: 500; }
-        
-        /* Screenshots / Demo */
-        .demo-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 20px 60px -20px rgba(0,0,0,0.8);
-            background: #000;
-            position: relative;
-        }
-        .demo-container video { width: 100%; display: block; }
-        
-        .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-        .screenshot-item { 
-            border-radius: 16px; 
-            overflow: hidden; 
-            border: 1px solid var(--border-color); 
-            transition: all 0.4s; 
-            background: var(--bg-secondary);
-        }
-        .screenshot-item:hover { transform: scale(1.03); border-color: var(--accent-primary); }
-        .screenshot-item img { width: 100%; height: 220px; object-fit: cover; display: block; }
-        .screenshot-caption { padding: 1rem; text-align: center; font-size: 0.9rem; color: var(--text-secondary); font-weight: 500; }
-        
-        /* Licensing Section */
-        .licensing-section {
-            margin-top: 4rem;
-            padding: 3rem;
-            border-radius: 24px;
-            border: 1px solid rgba(59, 130, 246, 0.3);
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(11, 15, 25, 0.8) 100%);
-            text-align: center;
-        }
-        .licensing-section h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--text-primary); }
-        .licensing-section > p { color: var(--text-secondary); max-width: 700px; margin: 0 auto 2.5rem; }
-        
-        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; text-align: left; }
-        body.rtl .steps-grid { text-align: right; }
-        
-        .step-card {
-            padding: 1.5rem;
-            border-radius: 16px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid var(--border-color);
-            position: relative;
-        }
-        .step-number {
-            position: absolute;
-            top: -15px;
-            left: 20px;
-            background: var(--accent-primary);
-            color: white;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-        body.rtl .step-number { left: auto; right: 20px; }
-        
-        .step-card h4 { margin-bottom: 0.5rem; color: var(--text-primary); font-size: 1.1rem; }
-        .step-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
-        
-        /* Contact */
-        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-        .contact-card {
-            padding: 1.5rem;
-            border-radius: 16px;
-            text-align: center;
-            text-decoration: none;
-            color: var(--text-primary);
-            transition: all 0.3s;
-            border: 1px solid var(--border-color);
-            background: var(--bg-secondary);
-        }
-        .contact-card:hover { border-color: var(--accent-primary); transform: translateY(-5px); }
-        .contact-icon { font-size: 2rem; margin-bottom: 1rem; }
-        .contact-card h4 { margin-bottom: 0.25rem; font-size: 1.1rem; }
-        .contact-card p { color: var(--text-secondary); font-size: 0.9rem; }
+    /* Hero */
+    .hero { padding: 100px 0 80px; text-align: center; position: relative; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(34, 211, 238, 0.3); background: rgba(34, 211, 238, 0.08);
+      color: var(--cyan); padding: 8px 16px; border-radius: 99px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px;
+    }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.15); }
+    
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -0.05em;
+      margin: 0 auto 24px; max-width: 900px;
+    }
+    .gradient {
+      background: linear-gradient(100deg, #fff 10%, var(--cyan) 50%, var(--accent) 90%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    
+    .lead { font-size: 1.2rem; color: var(--muted); max-width: 700px; margin: 0 auto 40px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+    
+    /* Sections */
+    .section { padding: 100px 0; }
+    .section-head { text-align: center; max-width: 800px; margin: 0 auto 56px; }
+    .kicker { color: var(--cyan); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 800; margin-bottom: 16px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15; letter-spacing: -0.04em; margin-bottom: 20px; }
+    .section-head p { color: var(--muted); font-size: 1.1rem; }
 
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            padding: 3rem 2rem;
-            margin-top: 4rem;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-        footer a { color: var(--accent-primary); text-decoration: none; transition: color 0.3s; }
-        footer a:hover { color: white; }
-        
-        /* Animations */
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .fade-in-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .section-title { font-size: 1.8rem; }
-            .cta-buttons { flex-direction: column; width: 100%; }
-            .btn { width: 100%; justify-content: center; }
-            section { padding: 3rem 1.5rem; }
-        }
-    </style>
+    /* Features */
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .feature {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 32px; transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .feature:hover { transform: translateY(-6px); border-color: rgba(59, 130, 246, 0.4); background: var(--panel-hover); }
+    .feature::before {
+      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan)); opacity: 0; transition: 0.3s;
+    }
+    .feature:hover::before { opacity: 1; }
+    
+    .icon {
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      background: rgba(59, 130, 246, 0.1); color: var(--accent); font-size: 1.4rem; margin-bottom: 20px;
+    }
+    .feature h3 { margin-bottom: 12px; font-size: 1.15rem; font-weight: 700; }
+    .feature p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+
+    /* Showcase / Screenshots */
+    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .shot {
+      border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel);
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; min-height: 280px;
+    }
+    .shot small { color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; font-size: 0.75rem; }
+    .shot h3 { font-size: 1.4rem; margin: 16px 0 10px; font-weight: 700; }
+    .shot p { color: var(--muted); font-size: 0.95rem; }
+    .shot-visual {
+      margin-top: 20px; height: 120px; background: rgba(255,255,255,0.03); border-radius: 12px;
+      display: grid; place-items: center; color: var(--muted); font-size: 2rem; border: 1px dashed var(--line);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(34, 211, 238, 0.05));
+      border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 28px; padding: 60px 40px;
+      text-align: center; margin-top: 40px;
+    }
+    .cta-section h2 { margin-bottom: 16px; }
+    .cta-section p { color: var(--muted); max-width: 600px; margin: 0 auto 32px; font-size: 1.1rem; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 48px 0; color: var(--muted); font-size: 0.9rem; }
+    .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+    .footlinks { display: flex; gap: 24px; }
+    .footlinks a:hover { color: var(--cyan); }
+
+    /* RTL Adjustments */
+    body.rtl h1, body.rtl h2, body.rtl h3 { letter-spacing: 0; }
+    body.rtl .feature::before { left: auto; right: 0; }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .nav { height: 70px; }
+      .brand { font-size: 1rem; }
+      .hero { padding: 60px 0; }
+      h1 { font-size: 2.4rem; }
+      .lead { font-size: 1.05rem; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .btn { width: 100%; }
+      .section { padding: 60px 0; }
+      .foot { flex-direction: column; text-align: center; }
+    }
+  </style>
 </head>
 <body>
 
-<header id="main-header">
-    <div class="nav-container">
-        <div class="logo">
-            <span>🏗️</span>
-            <span>ToolkitBIM</span>
-        </div>
-        <button class="lang-switch" onclick="toggleLanguage()">
-            <span>🌐</span>
-            <span id="langBtn">فارسی</span>
-        </button>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#home">
+      <span class="mark">TB</span>
+      <span>ToolkitBIM<small>QUANTIFIER</small></span>
+    </a>
+    <div class="nav-actions">
+      <select id="language" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="fa">فارسی</option>
+        <option value="de">Deutsch</option>
+        <option value="ar">العربية</option>
+      </select>
     </div>
+  </div>
 </header>
 
-<section class="hero">
-    <div class="hero-content fade-in-up">
-        <div class="version-badge" data-en="✨ Version 1.1 Now Available" data-fa="✨ نسخه ۱.۱ هم‌اکنون در دسترس است">✨ Version 1.1 Now Available</div>
-        
-        <h1 data-en="Automate Your BIM Quantity Takeoff" data-fa="اتوماسیون حرفه‌ای متره و برآورد در رویت">Automate Your BIM Quantity Takeoff</h1>
-        <p class="subtitle" data-en="Extract accurate quantities, apply smart pricing, and generate professional PDF/Excel reports in under 60 seconds. Built for modern AEC professionals." 
-           data-fa="استخراج دقیق مقادیر، قیمت‌گذاری هوشمند و تولید گزارش‌های حرفه‌ای PDF و اکسل در کمتر از ۶۰ ثانیه. ساخته‌شده برای حرفه‌ای‌های صنعت ساختمان.">
-           Extract accurate quantities, apply smart pricing, and generate professional PDF/Excel reports in under 60 seconds.
-        </p>
-        
-        <div class="cta-buttons">
-            <a href="https://github.com/dotnetbim/toolkitbim-quantifier/releases/latest" class="btn btn-primary" target="_blank">
-                <span>📥</span>
-                <span data-en="Download Latest Release" data-fa="دانلود آخرین نسخه">Download Latest Release</span>
-            </a>
-            <a href="https://t.me/toolkitbim" class="btn btn-secondary" target="_blank">
-                <span>💬</span>
-                <span data-en="Join Telegram Community" data-fa="عضویت در جامعه تلگرام">Join Telegram Community</span>
-            </a>
-        </div>
-    </div>
-</section>
-
-<section>
-    <div class="stats-container fade-in-up">
-        <div>
-            <div class="stat-number">&lt;1</div>
-            <div class="stat-label" data-en="Minute per project" data-fa="دقیقه برای هر پروژه">Minute per project</div>
-        </div>
-        <div>
-            <div class="stat-number">100%</div>
-            <div class="stat-label" data-en="BIM Accuracy" data-fa="دقت مبتنی بر مدل BIM">BIM Accuracy</div>
-        </div>
-        <div>
-            <div class="stat-number">5+</div>
-            <div class="stat-label" data-en="Element Categories" data-fa="دسته‌بندی عناصر">Element Categories</div>
-        </div>
-        <div>
-            <div class="stat-number">2</div>
-            <div class="stat-label" data-en="Languages" data-fa="زبان پشتیبانی‌شده">Languages</div>
-        </div>
-    </div>
-</section>
-
-<section>
-    <div class="section-header fade-in-up">
-        <h2 class="section-title" data-en="Why Choose ToolkitBIM?" data-fa="چرا ToolkitBIM؟">Why Choose ToolkitBIM?</h2>
-        <p class="section-subtitle" data-en="Designed to eliminate manual errors and save hours of repetitive work." data-fa="طراحی‌شده برای حذف خطاهای دستی و صرفه‌جویی در ساعت‌ها کار تکراری.">
-            Designed to eliminate manual errors and save hours of repetitive work.
-        </p>
-    </div>
-    
-    <div class="features-grid">
-        <div class="feature-card fade-in-up">
-            <div class="feature-icon">🏗️</div>
-            <h3 data-en="Comprehensive Takeoff" data-fa="متره جامع و دقیق">Comprehensive Takeoff</h3>
-            <p data-en="Automatically extract length, area, volume, and openings for Walls, Floors, Roofs, Doors, and Windows." 
-               data-fa="استخراج خودکار طول، مساحت، حجم و بازشوها برای دیوار، کف، سقف، در و پنجره با دقت بالا."></p>
-        </div>
-        <div class="feature-card fade-in-up">
-            <div class="feature-icon">💰</div>
-            <h3 data-en="Smart Pricing Engine" data-fa="موتور قیمت‌گذاری هوشمند">Smart Pricing Engine</h3>
-            <p data-en="Define unit prices, apply automatic waste factors, and save customizable templates for future projects." 
-               data-fa="تعریف قیمت واحد، اعمال خودکار ضریب ضایعات و ذخیره الگوهای سفارشی برای پروژه‌های آینده."></p>
-        </div>
-        <div class="feature-card fade-in-up">
-            <div class="feature-icon">📄</div>
-            <h3 data-en="Professional Reporting" data-fa="گزارش‌دهی حرفه‌ای">Professional Reporting</h3>
-            <p data-en="Generate branded PDF reports with your company logo, auto-dates (Shamsi/Gregorian), and color-coded tables." 
-               data-fa="تولید گزارش‌های PDF با لوگوی شرکت شما، تاریخ خودکار (شمسی/میلادی) و جداول رنگی و خوانا."></p>
-        </div>
-        <div class="feature-card fade-in-up">
-            <div class="feature-icon">📊</div>
-            <h3 data-en="Visual Analytics" data-fa="تحلیل بصری داده‌ها">Visual Analytics</h3>
-            <p data-en="Built-in pie and bar charts for instant cost distribution analysis and real-time data visualization." 
-               data-fa="نمودارهای دایره‌ای و میله‌ای داخلی برای تحلیل فوری توزیع هزینه و تجسم بلادرنگ داده‌ها."></p>
-        </div>
-        <div class="feature-card fade-in-up">
-            <div class="feature-icon">📊</div>
-            <h3 data-en="Seamless Excel Export" data-fa="خروجی اکسل بدون نقص">Seamless Excel Export</h3>
-            <p data-en="Export to CSV/Excel with standard UTF-8 encoding, ensuring 100% compatibility with accounting software." 
-               data-fa="خروجی CSV/Excel با انکدینگ استاندارد UTF-8، کاملاً سازگار با نرم‌افزارهای حسابداری و متره."></p>
-        </div>
-        <div class="feature-card fade-in-up">
-            <div class="feature-icon">🌍</div>
-            <h3 data-en="Native Multi-Language" data-fa="پشتیبانی بومی چندزبانه">Native Multi-Language</h3>
-            <p data-en="Full Persian (RTL + Shamsi Calendar) & English (LTR + Gregorian Calendar) support out of the box." 
-               data-fa="پشتیبانی کامل و بومی از فارسی (راست‌چین + تقویم شمسی) و انگلیسی (چپ‌چین + تقویم میلادی)."></p>
-        </div>
-    </div>
-</section>
-
-<section>
-    <div class="section-header fade-in-up">
-        <h2 class="section-title" data-en="See It In Action" data-fa="محیط برنامه را از نزدیک ببینید">See It In Action</h2>
-        <p class="section-subtitle" data-en="A glimpse into the streamlined workflow and beautiful outputs." data-fa="نگاهی به گردش کار روان و خروجی‌های زیبای پلاگین.">
-            A glimpse into the streamlined workflow and beautiful outputs.
-        </p>
-    </div>
-    
-    <div class="demo-container fade-in-up">
-        <!-- English Demo -->
-        <video id="demo-video-en" class="lang-en" controls preload="metadata" style="display: block;">
-            <source src="demo-en.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-        <!-- Persian Demo -->
-        <video id="demo-video-fa" class="lang-fa" controls preload="metadata" style="display: none;">
-            <source src="demo-fa.mp4" type="video/mp4">
-            مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-        </video>
-    </div>
-
-    <div class="screenshot-grid fade-in-up">
-        <div class="screenshot-item">
-            <img src="Screenshots/main-window-EN.png" alt="Main Dashboard">
-            <div class="screenshot-caption" data-en="Intuitive Main Dashboard" data-fa="داشبورد اصلی کاربرپسند">Intuitive Main Dashboard</div>
-        </div>
-        <div class="screenshot-item">
-            <img src="Screenshots/report-sample-EN-1.png" alt="PDF Report">
-            <div class="screenshot-caption" data-en="Professional PDF Report" data-fa="گزارش PDF حرفه‌ای و تمیز">Professional PDF Report</div>
-        </div>
-        <div class="screenshot-item">
-            <img src="Screenshots/report-sample-EN-3.png" alt="Charts">
-            <div class="screenshot-caption" data-en="Visual Charts & Analytics" data-fa="نمودارها و تحلیل‌های بصری">Visual Charts & Analytics</div>
-        </div>
-        <div class="screenshot-item">
-            <img src="Screenshots/excel-output.png" alt="Excel Export">
-            <div class="screenshot-caption" data-en="Structured Excel Export" data-fa="خروجی اکسل ساختاریافته">Structured Excel Export</div>
-        </div>
-    </div>
-</section>
-
-<section>
-    <div class="section-header fade-in-up">
-        <h2 class="section-title" data-en="Get In Touch" data-fa="ارتباط با ما">Get In Touch</h2>
-        <p class="section-subtitle" data-en="We are here to support your BIM workflow." data-fa="ما اینجا هستیم تا از گردش کار BIM شما پشتیبانی کنیم.">
-            We are here to support your BIM workflow.
-        </p>
-    </div>
-    
-    <div class="contact-grid fade-in-up">
-        <a href="mailto:mj.qahremani@gmail.com" class="contact-card">
-            <div class="contact-icon">📧</div>
-            <h4 data-en="Email Support" data-fa="پشتیبانی ایمیل">Email Support</h4>
-            <p>mj.qahremani@gmail.com</p>
+<main id="home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="pulse"></span><span data-i="eyebrow">Version 1.1 is now live</span></div>
+      <h1><span class="gradient" data-i="heroTitle">Redefining BIM Quantity Takeoff.</span></h1>
+      <p class="lead" data-i="heroLead">Transform your Revit models into structured quantities, precise cost insights, and professional reports in under 60 seconds. Built for modern AEC professionals.</p>
+      
+      <div class="hero-actions">
+        <!-- DIRECT DOWNLOAD LINK -->
+        <a class="btn primary" href="https://github.com/dotnetbim/toolkitbim-quantifier/releases/latest" target="_blank">
+          <span>📥</span> <span data-i="downloadBtn">Download Latest Release</span>
         </a>
-        <a href="https://t.me/toolkitbim" class="contact-card" target="_blank">
-            <div class="contact-icon">💬</div>
-            <h4 data-en="Telegram" data-fa="تلگرام">Telegram</h4>
-            <p>@toolkitbim</p>
+        <a class="btn ghost" href="https://github.com/dotnetbim/toolkitbim-quantifier" target="_blank">
+          <span>🐙</span> <span data-i="githubBtn">View on GitHub</span>
         </a>
-        <a href="https://linkedin.com/in/mohamad-qahremani-0a581b3b2" class="contact-card" target="_blank">
-            <div class="contact-icon">💼</div>
-            <h4 data-en="LinkedIn" data-fa="لینکدین">LinkedIn</h4>
-            <p data-en="Mohamad Javad Ghahremani" data-fa="محمد جواد قهرمانی">Mohamad Javad Ghahremani</p>
-        </a>
-        <a href="https://github.com/dotnetbim/toolkitbim-quantifier" class="contact-card" target="_blank">
-            <div class="contact-icon">🐙</div>
-            <h4>GitHub</h4>
-            <p data-en="Source & Documentation" data-fa="منبع و مستندات">Source & Documentation</p>
-        </a</a>
+      </div>
     </div>
+  </section>
 
-    <!-- International Licensing Section -->
-    <div class="licensing-section fade-in-up">
-        <h3 data-en="🌍 International Enterprise Licensing" data-fa="🌍 لایسنس بین‌المللی (ویژه خارج از کشور)">🌍 International Enterprise Licensing</h3>
-        <p data-en="We accept secure cryptocurrency payments (USDT - TRC20) for international clients, ensuring a seamless and private activation process." 
-           data-fa="ما پرداخت امن با رمز ارز (USDT - شبکه TRC20) را برای مشتریان بین‌المللی می‌پذیریم تا فرآیندی روان و امن را تضمین کنیم.">
-        </p>
-        <div class="steps-grid">
-            <div class="step-card">
-                <div class="step-number">1</div>
-                <h4 data-en="Request Invoice" data-fa="درخواست فاکتور">Request Invoice</h4>
-                <p data-en="Contact us via Email or Telegram to request a formal pricing invoice for your region." 
-                   data-fa="از طریق ایمیل یا تلگرام برای دریافت فاکتور رسمی متناسب با منطقه خود تماس بگیرید."></p>
-            </div>
-            <div class="step-card">
-                <div class="step-number">2</div>
-                <h4 data-en="Secure Payment" data-fa="پرداخت امن">Secure Payment</h4>
-                <p data-en="Receive our official USDT (TRC20) wallet address and complete the transfer securely." 
-                   data-fa="آدرس کیف پول رسمی USDT (شبکه TRC20) را دریافت و انتقال را به صورت امن انجام دهید."></p>
-            </div>
-            <div class="step-card">
-                <div class="step-number">3</div>
-                <h4 data-en="Instant Activation" data-fa="فعال‌سازی سریع">Instant Activation</h4>
-                <p data-en="Send the Transaction Hash (TxID) and your Hardware ID. Your license key will be delivered within 24 hours." 
-                   data-fa="شناسه تراکنش (TxID) و Hardware ID خود را ارسال کنید. کلید لایسنس شما ظرف ۲۴ ساعت تحویل داده می‌شود."></p>
-            </div>
-        </div>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker" data-i="capKicker">Core Capabilities</div>
+        <h2 data-i="capTitle">Everything you need for professional estimation.</h2>
+        <p data-i="capLead">A connected workflow that brings quantity takeoff, cost planning, and model validation into one seamless experience.</p>
+      </div>
+      
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="icon">🏗️</div>
+          <h3 data-i="f1t">Smart Revit Takeoff</h3>
+          <p data-i="f1p">Automatically extract precise quantities for walls, floors, roofs, doors, windows, and MEP categories directly from your live model.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">💰</div>
+          <h3 data-i="f2t">Cost & Pricing Engine</h3>
+          <p data-i="f2p">Define unit prices, apply automatic waste factors, and save customizable pricing templates for future projects.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">📄</div>
+          <h3 data-i="f3t">Professional Reporting</h3>
+          <p data-i="f3p">Generate branded PDF reports with your company logo, auto-dates (Shamsi/Gregorian), and color-coded, presentation-ready tables.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">📊</div>
+          <h3 data-i="f4t">Visual Analytics</h3>
+          <p data-i="f4p">Built-in pie and bar charts for instant cost distribution analysis and real-time data visualization right inside Revit.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">📊</div>
+          <h3 data-i="f5t">Seamless Excel Export</h3>
+          <p data-i="f5p">Export to CSV/Excel with standard UTF-8 encoding, ensuring 100% compatibility with external accounting and estimation software.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">🌍</div>
+          <h3 data-i="f6t">Native Multi-Language</h3>
+          <p data-i="f6p">Full Persian (RTL + Shamsi Calendar) and English (LTR + Gregorian) support out of the box, with more languages coming.</p>
+        </article>
+      </div>
     </div>
-</section>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker" data-i="adaptKicker">Built for flexibility</div>
+        <h2 data-i="adaptTitle">Adapts to your regional and project standards.</h2>
+      </div>
+      <div class="showcase-grid">
+        <article class="shot">
+          <div>
+            <small data-i="shot1k">LOCALIZATION</small>
+            <h3 data-i="shot1t">True Multi-Language Support</h3>
+            <p data-i="shot1p">English, Persian, German, and Arabic interfaces with correct text direction and calendar systems.</p>
+          </div>
+          <div class="shot-visual">EN · FA · DE · AR</div>
+        </article>
+        <article class="shot">
+          <div>
+            <small data-i="shot2k">PROJECT SETTINGS</small>
+            <h3 data-i="shot2t">Custom Rules & Units</h3>
+            <p data-i="shot2p">Adjust measurement rules, metric/imperial units, and currency presentation to match your local standards.</p>
+          </div>
+          <div class="shot-visual">m² · ft² · € · $</div>
+        </article>
+        <article class="shot">
+          <div>
+            <small data-i="shot4k">REPORTING</small>
+            <h3 data-i="shot4t">Client-Ready Deliverables</h3>
+            <p data-i="shot4p">Use structured tables, visual summaries, and branded report layouts for seamless project communication.</p>
+          </div>
+          <div class="shot-visual">PDF + XLSX</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-section">
+        <h2 data-i="ctaTitle">Ready to transform your workflow?</h2>
+        <p data-i="ctaLead">Join the growing community of BIM professionals who save hours every week with ToolkitBIM Quantifier.</p>
+        <a class="btn primary" href="https://github.com/dotnetbim/toolkitbim-quantifier/releases/latest" target="_blank">
+          <span>🚀</span> <span data-i="downloadBtn2">Download v1.1 Now</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-    <p><strong>© 2024-2027 ToolKitBIM.</strong> <span data-en="All rights reserved." data-fa="تمامی حقوق محفوظ است.">All rights reserved.</span></p>
-    <p style="margin-top: 0.5rem;" data-en="Developed with ❤️ by Mohamad Javad Ghahremani." data-fa="توسعه یافته با ❤️ توسط محمد جواد قهرمانی.">Developed with ❤️ by Mohamad Javad Ghahremani.</p>
-    <p style="margin-top: 1.5rem; font-size: 0.85rem;">
-        <a href="https://github.com/dotnetbim/toolkitbim-quantifier" target="_blank">GitHub Repository</a> • 
-        <a href="mailto:mj.qahremani@gmail.com">Support</a>
-    </p>
+  <div class="wrap foot">
+    <div>
+      <strong style="color: var(--ink); font-size: 1.1rem;">ToolkitBIM Quantifier</strong><br>
+      <span data-i="footerLine">Redefining BIM Takeoff.</span>
+    </div>
+    <div class="footlinks">
+      <a href="mailto:mj.qahremani@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mohamad-qahremani-0a581b3b2" target="_blank">LinkedIn</a>
+      <a href="https://github.com/dotnetbim/toolkitbim-quantifier" target="_blank">GitHub</a>
+      <a href="https://t.me/toolkitbim" target="_blank">Telegram</a>
+    </div>
+    <div>© 2024–2027 ToolkitBIM</div>
+  </div>
 </footer>
 
 <script>
-    let currentLang = 'en';
-    
-    // Initialize
-    document.addEventListener('DOMContentLoaded', function() {
-        updateLanguage();
-        setupScrollAnimations();
-        
-        // Header scroll effect
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('main-header');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-    });
-    
-    function toggleLanguage() {
-        currentLang = currentLang === 'en' ? 'fa' : 'en';
-        updateLanguage();
-    }
-    
-    function updateLanguage() {
-        const isFa = currentLang === 'fa';
-        document.body.classList.toggle('rtl', isFa);
-        document.documentElement.lang = currentLang;
-        
-        // Update text content
-        document.querySelectorAll('[data-en]').forEach(el => {
-            el.textContent = el.getAttribute(`data-${currentLang}`);
-        });
-        
-        // Update button
-        document.getElementById('langBtn').textContent = isFa ? 'English 🇬🇧' : 'فارسی 🇮🇷';
+const translations = {
+  en: {
+    eyebrow: "Version 1.1 is now live",
+    heroTitle: "Redefining BIM Quantity Takeoff.",
+    heroLead: "Transform your Revit models into structured quantities, precise cost insights, and professional reports in under 60 seconds. Built for modern AEC professionals.",
+    downloadBtn: "Download Latest Release",
+    githubBtn: "View on GitHub",
+    capKicker: "Core Capabilities",
+    capTitle: "Everything you need for professional estimation.",
+    capLead: "A connected workflow that brings quantity takeoff, cost planning, and model validation into one seamless experience.",
+    f1t: "Smart Revit Takeoff", f1p: "Automatically extract precise quantities for walls, floors, roofs, doors, windows, and MEP categories directly from your live model.",
+    f2t: "Cost & Pricing Engine", f2p: "Define unit prices, apply automatic waste factors, and save customizable pricing templates for future projects.",
+    f3t: "Professional Reporting", f3p: "Generate branded PDF reports with your company logo, auto-dates (Shamsi/Gregorian), and color-coded, presentation-ready tables.",
+    f4t: "Visual Analytics", f4p: "Built-in pie and bar charts for instant cost distribution analysis and real-time data visualization right inside Revit.",
+    f5t: "Seamless Excel Export", f5p: "Export to CSV/Excel with standard UTF-8 encoding, ensuring 100% compatibility with external accounting and estimation software.",
+    f6t: "Native Multi-Language", f6p: "Full Persian (RTL + Shamsi Calendar) and English (LTR + Gregorian) support out of the box, with more languages coming.",
+    adaptKicker: "Built for flexibility",
+    adaptTitle: "Adapts to your regional and project standards.",
+    shot1k: "LOCALIZATION", shot1t: "True Multi-Language Support", shot1p: "English, Persian, German, and Arabic interfaces with correct text direction and calendar systems.",
+    shot2k: "PROJECT SETTINGS", shot2t: "Custom Rules & Units", shot2p: "Adjust measurement rules, metric/imperial units, and currency presentation to match your local standards.",
+    shot4k: "REPORTING", shot4t: "Client-Ready Deliverables", shot4p: "Use structured tables, visual summaries, and branded report layouts for seamless project communication.",
+    ctaTitle: "Ready to transform your workflow?",
+    ctaLead: "Join the growing community of BIM professionals who save hours every week with ToolkitBIM Quantifier.",
+    downloadBtn2: "Download v1.1 Now",
+    footerLine: "Redefining BIM Takeoff."
+  },
+  fa: {
+    eyebrow: "نسخه ۱.۱ هم‌اکنون منتشر شد",
+    heroTitle: "تحولی در متره و برآورد هوشمند.",
+    heroLead: "تبدیل مدل‌های رویت به داده‌های ساختاریافته، برآورد دقیق هزینه و گزارش‌های حرفه‌ای در کمتر از ۶۰ ثانیه. ساخته‌شده برای حرفه‌ای‌های صنعت ساختمان.",
+    downloadBtn: "دانلود آخرین نسخه",
+    githubBtn: "مشاهده در گیت‌هاب",
+    capKicker: "قابلیت‌های کلیدی",
+    capTitle: "هر آنچه برای برآورد حرفه‌ای نیاز دارید.",
+    capLead: "گردش کاری یکپارچه که متره، برآورد هزینه و اعتبارسنجی مدل را در یک تجربه روان به هم متصل می‌کند.",
+    f1t: "متره هوشمند رویت", f1p: "استخراج خودکار و دقیق مقادیر دیوار، کف، سقف، در، پنجره و دسته‌های تأسیساتی مستقیماً از مدل زنده شما.",
+    f2t: "موتور قیمت‌گذاری", f2p: "تعریف قیمت واحد، اعمال خودکار ضریب ضایعات و ذخیره الگوهای قیمت‌گذاری سفارشی برای پروژه‌های آینده.",
+    f3t: "گزارش‌دهی حرفه‌ای", f3p: "تولید گزارش‌های PDF با لوگوی شرکت شما، تاریخ خودکار (شمسی/میلادی) و جداول رنگی و آماده ارائه.",
+    f4t: "تحلیل بصری داده‌ها", f4p: "نمودارهای دایره‌ای و میله‌ای داخلی برای تحلیل فوری توزیع هزینه و تجسم بلادرنگ داده‌ها در محیط رویت.",
+    f5t: "خروجی اکسل بدون نقص", f5p: "خروجی CSV/Excel با انکدینگ استاندارد UTF-8، کاملاً سازگار با نرم‌افزارهای حسابداری و متره خارجی.",
+    f6t: "پشتیبانی بومی چندزبانه", f6p: "پشتیبانی کامل از فارسی (راست‌چین + تقویم شمسی) و انگلیسی (چپ‌چین + تقویم میلادی) به صورت پیش‌فرض.",
+    adaptKicker: "طراحی‌شده برای انعطاف",
+    adaptTitle: "سازگار با استانداردهای منطقه‌ای و پروژه شما.",
+    shot1k: "چندزبانگی", shot1t: "پشتیبانی واقعی از زبان‌های مختلف", shot1p: "رابط کاربری فارسی، انگلیسی، آلمانی و عربی با جهت متن و سیستم تقویم کاملاً صحیح.",
+    shot2k: "تنظیمات پروژه", shot2t: "قواعد و واحدهای سفارشی", shot2p: "تنظیم قواعد متره، واحدهای متریک یا امپریال و نمایش ارز متناسب با استانداردهای محلی شما.",
+    shot4k: "گزارش‌دهی", shot4t: "خروجی‌های آماده ارائه به کارفرما", shot4p: "استفاده از جداول ساختاریافته، خلاصه‌های بصری و قالب گزارش دارای هویت برند شما.",
+    ctaTitle: "آماده متحول کردن گردش کار خود هستید؟",
+    ctaLead: "به جامعه رو به رشد حرفه‌ای‌های BIM بپیوندید که هر هفته ساعت‌ها در زمان خود صرفه‌جویی می‌کنند.",
+    downloadBtn2: "دانلود نسخه ۱.۱",
+    footerLine: "تحولی در متره و برآورد هوشمند."
+  },
+  de: {
+    eyebrow: "Version 1.1 ist jetzt live",
+    heroTitle: "BIM-Mengenermittlung neu definiert.",
+    heroLead: "Verwandeln Sie Ihre Revit-Modelle in strukturierte Mengen, präzise Kosteneinblicke und professionelle Berichte in unter 60 Sekunden.",
+    downloadBtn: "Neueste Version herunterladen",
+    githubBtn: "Auf GitHub ansehen",
+    capKicker: "Hauptfunktionen",
+    capTitle: "Alles, was Sie für eine professionelle Schätzung benötigen.",
+    capLead: "Ein durchgängiger Workflow, der Mengenermittlung, Kostenplanung und Modellprüfung vereint.",
+    f1t: "Intelligente Revit-Mengenermittlung", f1p: "Extrahieren Sie automatisch präzise Mengen für Wände, Decken, Dächer, Türen, Fenster und TGA-Kategorien.",
+    f2t: "Kosten- & Preismodul", f2p: "Definieren Sie Einheitspreise, wenden Sie Verschnittfaktoren an und speichern Sie Vorlagen für zukünftige Projekte.",
+    f3t: "Professionelle Berichte", f3p: "Erstellen Sie PDF-Berichte mit Ihrem Firmenlogo, automatischen Daten und farblich gekennzeichneten Tabellen.",
+    f4t: "Visuelle Analytik", f4p: "Integrierte Kreis- und Balkendiagramme zur sofortigen Kostenanalyse und Echtzeit-Datenvisualisierung in Revit.",
+    f5t: "Nahtloser Excel-Export", f5p: "Exportieren Sie nach CSV/Excel mit UTF-8-Kodierung für 100% Kompatibilität mit externer Software.",
+    f6t: "Native Mehrsprachigkeit", f6p: "Volle Unterstützung für Englisch und weitere Sprachen, mit korrekter Textrichtung und Kalender.",
+    adaptKicker: "Für maximale Flexibilität",
+    adaptTitle: "Passt sich Ihren regionalen und projektbezogenen Standards an.",
+    shot1k: "LOKALISIERUNG", shot1t: "Echte Mehrsprachigkeit", shot1p: "Schnittstellen auf Englisch, Persisch, Deutsch und Arabisch mit korrekter Textrichtung.",
+    shot2k: "PROJEKTEINSTELLUNGEN", shot2t: "Benutzerdefinierte Regeln & Einheiten", shot2p: "Passen Sie Messregeln, metrische/imperiale Einheiten und die Währungsdarstellung an.",
+    shot4k: "BERICHTE", shot4t: "Präsentationsfähige Ergebnisse", shot4p: "Verwenden Sie strukturierte Tabellen und gebrandete Berichtslayouts.",
+    ctaTitle: "Bereit, Ihren Workflow zu transformieren?",
+    ctaLead: "Schließen Sie sich der wachsenden Community von BIM-Profis an, die jede Woche Stunden sparen.",
+    downloadBtn2: "Jetzt v1.1 herunterladen",
+    footerLine: "BIM-Mengenermittlung neu definiert."
+  },
+  ar: {
+    eyebrow: "الإصدار 1.1 متاح الآن",
+    heroTitle: "إعادة تعريف حصر كميات BIM.",
+    heroLead: "حوّل نماذج Revit الخاصة بك إلى كميات منظمة، ورؤى دقيقة للتكلفة، وتقارير احترافية في أقل من 60 ثانية.",
+    downloadBtn: "تحميل أحدث إصدار",
+    githubBtn: "عرض على GitHub",
+    capKicker: "القدرات الأساسية",
+    capTitle: "كل ما تحتاجه للتقدير المهني.",
+    capLead: "سير عمل مترابط يجمع بين حصر الكميات، وتخطيط التكاليف، والتحقق من النموذج في تجربة سلسة واحدة.",
+    f1t: "حصر كميات ذكي لـ Revit", f1p: "استخراج تلقائي ودقيق للكميات للجدران والأرضيات والأسقف والأبواب والنوافذ وفئات MEP مباشرة من النموذج.",
+    f2t: "محرك التكلفة والتسعير", f2p: "تحديد أسعار الوحدات، وتطبيق عوامل الهدر تلقائيًا، وحفظ قوالب التسعير القابلة للتخصيص.",
+    f3t: "إعداد تقارير احترافية", f3p: "إنشاء تقارير PDF تحمل شعار شركتك، وتواريخ تلقائية، وجداول ملونة وجاهزة للعرض.",
+    f4t: "التحليلات المرئية", f4p: "مخططات دائرية وشريطية مدمجة لتحليل فوري لتوزيع التكاليف وتصور البيانات في الوقت الفعلي داخل Revit.",
+    f5t: "تصدير سلس إلى Excel", f5p: "تصدير إلى CSV/Excel بتشفير UTF-8 القياسي، مما يضمن توافقًا بنسبة 100٪ مع برامج المحاسبة الخارجية.",
+    f6t: "دعم متعدد اللغات بشكل أصلي", f6p: "دعم كامل للغة الإنجليزية والفارسية (من اليمين إلى اليسار + التقويم الشمسي) والمزيد.",
+    adaptKicker: "صُمم للمرونة",
+    adaptTitle: "يتكيف مع معاييرك الإقليمية ومتطلبات المشروع.",
+    shot1k: "التعريب", shot1t: "دعم حقيقي متعدد اللغات", shot1p: "واجهات باللغة الإنجليزية والفارسية والألمانية والعربية مع اتجاه نص وأنظمة تقويم صحيحة.",
+    shot2k: "إعدادات المشروع", shot2t: "قواعد ووحدات مخصصة", shot2p: "اضبط قواعد القياس والوحدات المترية/الإمبراطورية وعرض العملات لتتناسب مع معاييرك المحلية.",
+    shot4k: "إعداد التقارير", shot4t: "مخرجات جاهزة للعميل", shot4p: "استخدم جداول منظمة وملخصات مرئية وتخطيطات تقارير تحمل هوية علامتك التجارية.",
+    ctaTitle: "هل أنت مستعد لتحويل سير عملك؟",
+    ctaLead: "انضم إلى المجتمع المتنامي من متخصصي BIM الذين يوفرون ساعات كل أسبوع مع ToolkitBIM Quantifier.",
+    downloadBtn2: "تحميل v1.1 الآن",
+    footerLine: "إعادة تعريف حصر كميات BIM."
+  }
+};
 
-        // Toggle Videos
-        const videoEn = document.getElementById('demo-video-en');
-        const videoFa = document.getElementById('demo-video-fa');
-        if (videoEn && videoFa) {
-            if (isFa) {
-                videoEn.style.display = 'none';
-                videoEn.pause();
-                videoFa.style.display = 'block';
-            } else {
-                videoFa.style.display = 'none';
-                videoFa.pause();
-                videoEn.style.display = 'block';
-            }
-        }
-    }
+function setLanguage(lang) {
+  const dict = translations[lang] || translations.en;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "fa" || lang === "ar") ? "rtl" : "ltr";
+  document.body.classList.toggle("rtl", lang === "fa" || lang === "ar");
+  
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const key = el.getAttribute("data-i");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  
+  document.getElementById("language").value = lang;
+  try { localStorage.setItem("toolkitbim-lang", lang); } catch(e) {}
+}
 
-    // Scroll Animation Observer
-    function setupScrollAnimations() {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
+document.getElementById("language").addEventListener("change", e => setLanguage(e.target.value));
 
-        document.querySelectorAll('.fade-in-up').forEach(el => {
-            observer.observe(el);
-        });
-    }
+let preferred = "en";
+try { preferred = localStorage.getItem("toolkitbim-lang") || "en"; } catch(e) {}
+setLanguage(preferred);
 </script>
 
 </body>
